@@ -163,15 +163,14 @@ cosmix_references <- references_raw
 # ------------------------------------------------------ Transform: main dataset
 
 cosmix_dataset <- cosmix_cases |>
-  inner_join(cosmix_pesticides, 
-             by = c("pesticide", "pesticide_type", "casrn"), 
-             relationship = "many-to-one"
-             ) |>
+  inner_join(cosmix_pesticides, by = "casrn", relationship = "many-to-one") |>
   transmute(
     y_effect_class = effect_class,
     
-    x_pesticide = pesticide,
-    x_pesticide_type = pesticide_type,
+    x_effect_type = effect_type,
+    
+    x_pesticide = pesticide.y,              # Take this from cosmix_pesticides
+    x_pesticide_type = pesticide_type.y,    # Take this from cosmix_pesticides
     x_tmoa = tmoa,
     x_molecule_group = molecule_group,
     x_dt50 = dt50,
