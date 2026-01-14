@@ -160,6 +160,34 @@ cosmix_references <- references_raw
 
 
 
+# ------------------------------------------------------ Transform: main dataset
+
+cosmix_dataset <- cosmix_cases |>
+  inner_join(cosmix_pesticides, 
+             by = c("pesticide", "pesticide_type", "casrn"), 
+             relationship = "many-to-one"
+             ) |>
+  transmute(
+    y_effect_class = effect_class,
+    
+    x_pesticide = pesticide,
+    x_pesticide_type = pesticide_type,
+    x_tmoa = tmoa,
+    x_molecule_group = molecule_group,
+    x_dt50 = dt50,
+    x_hc50 = hc50,
+    x_henry = henry,
+    x_koc = koc,
+    
+    x_concentration_ug_L = concentration_ug_L,
+    x_hydrology = hydrology,
+    x_exposition_type = exposition_type,
+    x_temperature = temperature,
+    x_endpoint = endpoint
+)
+
+
+
 ################################################################################
 # Load #########################################################################
 ################################################################################
@@ -167,3 +195,4 @@ cosmix_references <- references_raw
 usethis::use_data(cosmix_cases, overwrite = TRUE)
 usethis::use_data(cosmix_pesticides, overwrite = TRUE)
 usethis::use_data(cosmix_references, overwrite = TRUE)
+usethis::use_data(cosmix_dataset, overwrite = TRUE)
