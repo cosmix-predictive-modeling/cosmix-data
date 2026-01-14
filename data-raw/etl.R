@@ -44,6 +44,9 @@ renv::use(
   zip         = "zip@2.3.3"
 )
 
+
+# ---------------------------------------------------------------------- Extract
+
 filename <- "Perpest database Oct 2024_EN_Jesus_Nov2025.xlsx"
 path <- file.path("data-raw/raw", filename)
 
@@ -51,12 +54,20 @@ cases_raw <- readxl::read_xlsx(path, sheet = 2)
 pesticides_raw <- readxl::read_xlsx(path, sheet = 1)
 references_raw <- readxl::read_xlsx(path, sheet = 3)
 
+
+
+
+# -------------------------------------------------------------------- Transform
+
 cosmix_cases <- cases_raw
 cosmix_pesticides <- pesticides_raw
 cosmix_references <- references_raw
 
 
+
+
+# ------------------------------------------------------------------------- Load
+
 usethis::use_data(cosmix_cases, overwrite = TRUE)
 usethis::use_data(cosmix_pesticides, overwrite = TRUE)
 usethis::use_data(cosmix_references, overwrite = TRUE)
-
