@@ -8,7 +8,9 @@ renv::use(
   credentials = "credentials@2.0.3",
   curl        = "curl@7.0.0",
   desc        = "desc@1.4.3",
+  dplyr       = "dplyr@1.1.4",
   fs          = "fs@1.6.6",
+  generics    = "generics@0.1.4",
   gert        = "gert@2.1.5",
   gh          = "gh@1.5.0",
   gitcreds    = "gitcreds@0.1.2",
@@ -33,8 +35,12 @@ renv::use(
   rlang       = "rlang@1.1.6",
   rprojroot   = "rprojroot@2.1.1",
   rstudioapi  = "rstudioapi@0.17.1",
+  stringi     = "stringi@1.8.7",
+  stringr     = "stringr@1.6.0",
   sys         = "sys@3.4.3",
   tibble      = "tibble@3.3.0",
+  tidyr       = "tidyr@1.3.1",
+  tidyselect  = "tidyselect@1.2.1",
   usethis     = "usethis@3.2.1",
   utf8        = "utf8@1.2.6",
   vctrs       = "vctrs@0.6.5",
@@ -44,8 +50,13 @@ renv::use(
   zip         = "zip@2.3.3"
 )
 
+library(dplyr)
 
-# ---------------------------------------------------------------------- Extract
+
+
+################################################################################
+# Extract ######################################################################
+################################################################################
 
 filename <- "Perpest database Oct 2024_EN_Jesus_Nov2025.xlsx"
 path <- file.path("data-raw/raw", filename)
@@ -56,17 +67,102 @@ references_raw <- readxl::read_xlsx(path, sheet = 3)
 
 
 
+################################################################################
+# Transform ####################################################################
+################################################################################
 
-# -------------------------------------------------------------------- Transform
+# -------------------------------------------------------- Transform: pesticides
+cosmix_pesticides <- pesticides_raw |>
+  transmute(
+    pesticide = tolower(FullName),
+    pesticide_type = tolower(Type_sub),
+    tmoa = tolower(`Mode of action`),
+    molecule_group = tolower(`Molecule group`),
+    dt50 = DT50,
+    hc50 = HC50,
+    henry = Henry,
+    koc = Koc,
+    casrn = CAS
+  )
 
-cosmix_cases <- cases_raw
-cosmix_pesticides <- pesticides_raw
+# ------------------------------------------------------------- Transform: cases
+cosmix_cases <- cases_raw |>
+  transmute(
+    endpoint_community_metabolism = `Community metabolism`,
+    endpoint_decomposition = Decomposition,
+    endpoint_periphyton = Periphyton,
+    endpoint_macrophytes = Macrophytes...33,
+    endpoint_fish_and_tadpoles = `Fish and tadpoles`,
+    endpoint_molluscs = Molluscs,
+    endpoint_insecta = Insecta,
+    endpoint_macrocrustacea = Macrocrustacea,
+    endpoint_other_macroinvertebrate_taxa = `Other macro-invertebrate taxa`,
+    endpoint_macroinvertebrates_comm = `Macro-invertebrates_comm`,
+    endpoint_rotifers = Rotifers,
+    endpoint_microcrustacea = Microcrustacea,
+    endpoint_other_zooplankton_taxa = `Other zooplankton taxa`,
+    endpoint_zooplankton_comm = Zooplankton_comm,
+    endpoint_phytoplankton = Phytoplankton,
+    endpoint_phytoplankton_comm = Phytoplankton_comm,
+    
+    effect_type = tolower(Effect),
+    pesticide = tolower(Pesticide),
+    pesticide_type = tolower(Pesticide_type),
+    concentration_ug_L = `Conc_µg/L`,
+    hydrology = tolower(Hydrology),
+    exposition_type = tolower(Expos) |>
+      (\(x) ifelse(x == "constant/chronic", "constant", x))(),
+    temperature = suppressWarnings( as.numeric(Temperature) ),
+    
+    casrn = CASRN,
+    climate = Climate,
+    season = Season,
+    comm_noec = Comm_NOEC,
+    applications = Applic,
+    has_macrophytes = Macrophytes...21,
+    replicates = suppressWarnings( as.numeric(Replicates) ),
+    pretreatment_period_day = Pretreatment_period_day,
+    volume_L = suppressWarnings( as.numeric(Volume_L) ),
+    water_type = `Water type`,
+    sediment_type = Sediment,
+    nutrient_add = Nutrient_add,
+    location = Location,
+    cosm_type = Cosm,
+    
+    duration_day = Duration_days,
+    duration_perpest = Duration_perpest,
+    analysis_method_comm = Analysis_method_Comm,
+    analysis_method_pop = Analysis_method_Pop,
+    dataset = Database,
+    case_id = `Case No.`,
+    reference_id = RefNo,
+    reference = Reference
+  ) |>
+  tidyr::pivot_longer(
+    cols = starts_with("endpoint_"),
+    names_to = "endpoint",
+    names_transform = \(x) gsub("endpoint_", "", x),
+    values_to = "effect_class_raw"
+  ) |>
+  filter(!is.na(effect_class_raw)) |>
+  mutate(
+    effect_class = case_when(
+      effect_class_raw %in% c("-1", "1") ~ 0,
+      effect_class_raw %in% c("-2", "2") ~ 1,
+      effect_class_raw %in% c("-5", "-4", "-3", "3", "4", "5") ~ 2,
+      TRUE ~ NA_real_
+    )
+  )
+
+# -------------------------------------------------------- Transform: references
+
 cosmix_references <- references_raw
 
 
 
-
-# ------------------------------------------------------------------------- Load
+################################################################################
+# Load #########################################################################
+################################################################################
 
 usethis::use_data(cosmix_cases, overwrite = TRUE)
 usethis::use_data(cosmix_pesticides, overwrite = TRUE)
