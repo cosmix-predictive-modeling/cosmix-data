@@ -58,7 +58,7 @@ library(dplyr)
 # Extract ######################################################################
 ################################################################################
 
-filename <- "Perpest database Oct 2024_EN_Jesus_Nov2025.xlsx"
+filename <- "Perpest database Oct 2024_EN_Jesus_Nov2025_Andreu.xlsx"
 path <- file.path("data-raw/raw", filename)
 
 cases_raw <- readxl::read_xlsx(path, sheet = 2)
@@ -91,7 +91,7 @@ cosmix_cases <- cases_raw |>
     endpoint_community_metabolism = `Community metabolism`,
     endpoint_decomposition = Decomposition,
     endpoint_periphyton = Periphyton,
-    endpoint_macrophytes = Macrophytes...33,
+    endpoint_macrophytes = Macrophytes,
     endpoint_fish_and_tadpoles = `Fish and tadpoles`,
     endpoint_molluscs = Molluscs,
     endpoint_insecta = Insecta,
@@ -117,9 +117,9 @@ cosmix_cases <- cases_raw |>
     casrn = CASRN,
     climate = Climate,
     season = Season,
-    comm_noec = Comm_NOEC,
+    comm_noec = `Conc_µg/L`,
     applications = Applic,
-    has_macrophytes = Macrophytes...21,
+    has_macrophytes = `Macrophytes (Y/N)`,
     replicates = suppressWarnings( as.numeric(Replicates) ),
     pretreatment_period_day = Pretreatment_period_day,
     volume_L = suppressWarnings( as.numeric(Volume_L) ),
