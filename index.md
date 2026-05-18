@@ -8,6 +8,7 @@ You can install the development version of cosmix.data from
 [GitHub](https://github.com/) with:
 
 ``` r
+
 # install.packages("pak")
 pak::pak("cosmix-predictive-modeling/cosmix-data")
 ```
@@ -17,6 +18,7 @@ pak::pak("cosmix-predictive-modeling/cosmix-data")
 This is a basic example which shows you how to solve a common problem:
 
 ``` r
+
 library(cosmix.data)
 ## basic example code
 ```
@@ -25,6 +27,7 @@ What is special about using `README.Rmd` instead of just `README.md`?
 You can include R chunks like so:
 
 ``` r
+
 summary(cars)
 #>      speed           dist       
 #>  Min.   : 4.0   Min.   :  2.00  
