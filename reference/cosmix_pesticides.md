@@ -1,6 +1,6 @@
 # Pesticides
 
-Pesticides
+Pesticide-level metadata and physicochemical properties.
 
 ## Usage
 
@@ -12,21 +12,45 @@ cosmix_pesticides
 
 ### `cosmix_pesticides`
 
-The cardinality of data is given by: ... The dataset features the
-following columns:
+The cardinality of the data is one row per pesticide. The dataset
+features the following columns:
 
-- Col 1:
+- pesticide:
 
-  Desc
+  Pesticide name, in lower case.
 
-- Col 2:
+- pesticide_type:
 
-  Desc
+  Pesticide type, e.g. insecticide, herbicide, or fungicide.
 
-- Col 3:
+- tmoa:
 
-  Desc
+  Toxic mode of action.
+
+- molecule_group:
+
+  Chemical molecule group.
+
+- dt50:
+
+  Degradation half-life.
+
+- hc50:
+
+  Hazardous concentration affecting 50% of species.
+
+- henry:
+
+  Henry's law constant.
+
+- koc:
+
+  Organic carbon-water partition coefficient.
+
+- casrn:
+
+  CAS Registry Number.
 
 ## Source
 
-<http://the.actual.data.source>
+PERPEST database, May 2026 version.

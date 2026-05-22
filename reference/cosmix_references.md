@@ -1,6 +1,6 @@
 # References
 
-References
+Bibliographic references associated with the COSMIX/PERPEST cases.
 
 ## Usage
 
@@ -12,21 +12,9 @@ cosmix_references
 
 ### `cosmix_references`
 
-The cardinality of data is given by: ... The dataset features the
-following columns:
-
-- Col 1:
-
-  Desc
-
-- Col 2:
-
-  Desc
-
-- Col 3:
-
-  Desc
+The cardinality of the data is one row per bibliographic reference.
+Columns are inherited from the source references sheet.
 
 ## Source
 
-<http://the.actual.data.source>
+PERPEST database, May 2026 version.
