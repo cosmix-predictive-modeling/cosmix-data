@@ -1,10 +1,20 @@
 # cosmix.data
 
-The goal of cosmix.data is to …
+The goal of `cosmix.data` is to provide curated ecotoxicological
+datasets derived from the PERPEST database, intended for predictive
+modelling and ecological risk assessment applications.
+
+The package includes:
+
+- `cosmix_cases`: case-level ecotoxicological observations
+- `cosmix_pesticides`: pesticide metadata and physicochemical properties
+- `cosmix_references`: bibliographic references
+- `cosmix_dataset`: a modelling-ready dataset joining cases with
+  pesticide properties
 
 ## Installation
 
-You can install the development version of cosmix.data from
+You can install the development version of `cosmix.data` from
 [GitHub](https://github.com/) with:
 
 ``` r
@@ -15,38 +25,76 @@ pak::pak("cosmix-predictive-modeling/cosmix-data")
 
 ## Example
 
-This is a basic example which shows you how to solve a common problem:
+Load the package:
 
 ``` r
 
 library(cosmix.data)
-## basic example code
 ```
 
-What is special about using `README.Rmd` instead of just `README.md`?
-You can include R chunks like so:
+The main dataset provided by the package is `cosmix_dataset`, a clean
+modelling-ready dataset where each row corresponds to a case. A case is
+defined by the combination of pesticide, test conditions, endpoint, and
+effect type.
+
+Inspect the structure of the dataset:
 
 ``` r
 
-summary(cars)
-#>      speed           dist       
-#>  Min.   : 4.0   Min.   :  2.00  
-#>  1st Qu.:12.0   1st Qu.: 26.00  
-#>  Median :15.0   Median : 36.00  
-#>  Mean   :15.4   Mean   : 42.98  
-#>  3rd Qu.:19.0   3rd Qu.: 56.00  
-#>  Max.   :25.0   Max.   :120.00
+dplyr::glimpse(cosmix_dataset)
+#> Rows: 7,672
+#> Columns: 15
+#> $ y_effect_class       <dbl> 2, 2, 2, 0, 0, 0, 0, 0, 1, 2, 2, 2, 0, 0, 0, 0, 0…
+#> $ x_effect_type        <chr> "direct", "direct", "direct", "direct", "direct",…
+#> $ x_pesticide          <chr> "atrazine", "atrazine", "atrazine", "atrazine", "…
+#> $ x_pesticide_type     <chr> "herbicide", "herbicide", "herbicide", "herbicide…
+#> $ x_tmoa               <chr> "photosynthesis inhibitor", "photosynthesis inhib…
+#> $ x_molecule_group     <chr> "triazin(on)e", "triazin(on)e", "triazin(on)e", "…
+#> $ x_dt50               <dbl> 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 8…
+#> $ x_hc50               <dbl> 137.0, 137.0, 137.0, 137.0, 137.0, 137.0, 137.0, …
+#> $ x_henry              <dbl> 6.07350e-04, 6.07350e-04, 6.07350e-04, 6.07350e-0…
+#> $ x_koc                <dbl> 126.3767, 126.3767, 126.3767, 126.3767, 126.3767,…
+#> $ x_concentration_ug_L <dbl> 5e-01, 5e+00, 5e+01, 1e+02, 5e+02, 5e+03, 5e-01, …
+#> $ x_hydrology          <chr> "stagnant/recirculating", "stagnant/recirculating…
+#> $ x_exposition_type    <chr> "single/pulse", "single/pulse", "single/pulse", "…
+#> $ x_temperature        <dbl> 21.6, 21.6, 21.6, 21.6, 21.6, 21.6, 21.6, 21.6, 2…
+#> $ x_endpoint           <chr> "community_metabolism", "community_metabolism", "…
 ```
 
-You’ll still need to render `README.Rmd` regularly, to keep `README.md`
-up-to-date. `devtools::build_readme()` is handy for this.
+Display the first rows:
 
-You can also embed plots, for example:
+``` r
 
-![](reference/figures/README-pressure-1.png)
+head(cosmix_dataset)
+#> # A tibble: 6 × 15
+#>   y_effect_class x_effect_type x_pesticide x_pesticide_type x_tmoa              
+#>            <dbl> <chr>         <chr>       <chr>            <chr>               
+#> 1              2 direct        atrazine    herbicide        photosynthesis inhi…
+#> 2              2 direct        atrazine    herbicide        photosynthesis inhi…
+#> 3              2 direct        atrazine    herbicide        photosynthesis inhi…
+#> 4              0 direct        atrazine    herbicide        photosynthesis inhi…
+#> 5              0 direct        atrazine    herbicide        photosynthesis inhi…
+#> 6              0 direct        atrazine    herbicide        photosynthesis inhi…
+#> # ℹ 10 more variables: x_molecule_group <chr>, x_dt50 <dbl>, x_hc50 <dbl>,
+#> #   x_henry <dbl>, x_koc <dbl>, x_concentration_ug_L <dbl>, x_hydrology <chr>,
+#> #   x_exposition_type <chr>, x_temperature <dbl>, x_endpoint <chr>
+```
 
-In that case, don’t forget to commit and push the resulting figure
-files, so they display on GitHub and CRAN.
+Summarize the response variable:
+
+``` r
+
+table(cosmix_dataset$y_effect_class)
+#> 
+#>    0    1    2 
+#> 5584  515 1573
+```
+
+The response variable `y_effect_class` is encoded as:
+
+- `0`: no effect
+- `1`: slight effects
+- `2`: clear effects
 
 # Package index
 

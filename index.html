@@ -49,11 +49,22 @@
 </h1></div>
 <!-- badges: start -->
 
-<p>The goal of cosmix.data is to …</p>
+<p>The goal of <code>cosmix.data</code> is to provide curated ecotoxicological datasets derived from the PERPEST database, intended for predictive modelling and ecological risk assessment applications.</p>
+<p>The package includes:</p>
+<ul>
+<li>
+<code>cosmix_cases</code>: case-level ecotoxicological observations</li>
+<li>
+<code>cosmix_pesticides</code>: pesticide metadata and physicochemical properties</li>
+<li>
+<code>cosmix_references</code>: bibliographic references</li>
+<li>
+<code>cosmix_dataset</code>: a modelling-ready dataset joining cases with pesticide properties</li>
+</ul>
 <div class="section level2">
 <h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
 </h2>
-<p>You can install the development version of cosmix.data from <a href="https://github.com/" class="external-link">GitHub</a> with:</p>
+<p>You can install the development version of <code>cosmix.data</code> from <a href="https://github.com/" class="external-link">GitHub</a> with:</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># install.packages("pak")</span></span>
 <span><span class="fu">pak</span><span class="fu">::</span><span class="fu"><a href="https://pak.r-lib.org/reference/pak.html" class="external-link">pak</a></span><span class="op">(</span><span class="st">"cosmix-predictive-modeling/cosmix-data"</span><span class="op">)</span></span></code></pre></div>
@@ -61,24 +72,60 @@
 <div class="section level2">
 <h2 id="example">Example<a class="anchor" aria-label="anchor" href="#example"></a>
 </h2>
-<p>This is a basic example which shows you how to solve a common problem:</p>
+<p>Load the package:</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va">cosmix.data</span><span class="op">)</span></span>
-<span><span class="co">## basic example code</span></span></code></pre></div>
-<p>What is special about using <code>README.Rmd</code> instead of just <code>README.md</code>? You can include R chunks like so:</p>
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va">cosmix.data</span><span class="op">)</span></span></code></pre></div>
+<p>The main dataset provided by the package is <code>cosmix_dataset</code>, a clean modelling-ready dataset where each row corresponds to a case. A case is defined by the combination of pesticide, test conditions, endpoint, and effect type.</p>
+<p>Inspect the structure of the dataset:</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">cars</span><span class="op">)</span></span>
-<span><span class="co">#&gt;      speed           dist       </span></span>
-<span><span class="co">#&gt;  Min.   : 4.0   Min.   :  2.00  </span></span>
-<span><span class="co">#&gt;  1st Qu.:12.0   1st Qu.: 26.00  </span></span>
-<span><span class="co">#&gt;  Median :15.0   Median : 36.00  </span></span>
-<span><span class="co">#&gt;  Mean   :15.4   Mean   : 42.98  </span></span>
-<span><span class="co">#&gt;  3rd Qu.:19.0   3rd Qu.: 56.00  </span></span>
-<span><span class="co">#&gt;  Max.   :25.0   Max.   :120.00</span></span></code></pre></div>
-<p>You’ll still need to render <code>README.Rmd</code> regularly, to keep <code>README.md</code> up-to-date. <code>devtools::build_readme()</code> is handy for this.</p>
-<p>You can also embed plots, for example:</p>
-<p><img src="reference/figures/README-pressure-1.png" width="100%"></p>
-<p>In that case, don’t forget to commit and push the resulting figure files, so they display on GitHub and CRAN.</p>
+<code class="sourceCode R"><span><span class="fu">dplyr</span><span class="fu">::</span><span class="fu">glimpse</span><span class="op">(</span><span class="va">cosmix_dataset</span><span class="op">)</span></span>
+<span><span class="co">#&gt; Rows: 7,672</span></span>
+<span><span class="co">#&gt; Columns: 15</span></span>
+<span><span class="co">#&gt; $ y_effect_class       &lt;dbl&gt; 2, 2, 2, 0, 0, 0, 0, 0, 1, 2, 2, 2, 0, 0, 0, 0, 0…</span></span>
+<span><span class="co">#&gt; $ x_effect_type        &lt;chr&gt; "direct", "direct", "direct", "direct", "direct",…</span></span>
+<span><span class="co">#&gt; $ x_pesticide          &lt;chr&gt; "atrazine", "atrazine", "atrazine", "atrazine", "…</span></span>
+<span><span class="co">#&gt; $ x_pesticide_type     &lt;chr&gt; "herbicide", "herbicide", "herbicide", "herbicide…</span></span>
+<span><span class="co">#&gt; $ x_tmoa               &lt;chr&gt; "photosynthesis inhibitor", "photosynthesis inhib…</span></span>
+<span><span class="co">#&gt; $ x_molecule_group     &lt;chr&gt; "triazin(on)e", "triazin(on)e", "triazin(on)e", "…</span></span>
+<span><span class="co">#&gt; $ x_dt50               &lt;dbl&gt; 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 8…</span></span>
+<span><span class="co">#&gt; $ x_hc50               &lt;dbl&gt; 137.0, 137.0, 137.0, 137.0, 137.0, 137.0, 137.0, …</span></span>
+<span><span class="co">#&gt; $ x_henry              &lt;dbl&gt; 6.07350e-04, 6.07350e-04, 6.07350e-04, 6.07350e-0…</span></span>
+<span><span class="co">#&gt; $ x_koc                &lt;dbl&gt; 126.3767, 126.3767, 126.3767, 126.3767, 126.3767,…</span></span>
+<span><span class="co">#&gt; $ x_concentration_ug_L &lt;dbl&gt; 5e-01, 5e+00, 5e+01, 1e+02, 5e+02, 5e+03, 5e-01, …</span></span>
+<span><span class="co">#&gt; $ x_hydrology          &lt;chr&gt; "stagnant/recirculating", "stagnant/recirculating…</span></span>
+<span><span class="co">#&gt; $ x_exposition_type    &lt;chr&gt; "single/pulse", "single/pulse", "single/pulse", "…</span></span>
+<span><span class="co">#&gt; $ x_temperature        &lt;dbl&gt; 21.6, 21.6, 21.6, 21.6, 21.6, 21.6, 21.6, 21.6, 2…</span></span>
+<span><span class="co">#&gt; $ x_endpoint           &lt;chr&gt; "community_metabolism", "community_metabolism", "…</span></span></code></pre></div>
+<p>Display the first rows:</p>
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">cosmix_dataset</span><span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 6 × 15</span></span>
+<span><span class="co">#&gt;   y_effect_class x_effect_type x_pesticide x_pesticide_type x_tmoa              </span></span>
+<span><span class="co">#&gt;            &lt;dbl&gt; &lt;chr&gt;         &lt;chr&gt;       &lt;chr&gt;            &lt;chr&gt;               </span></span>
+<span><span class="co">#&gt; 1              2 direct        atrazine    herbicide        photosynthesis inhi…</span></span>
+<span><span class="co">#&gt; 2              2 direct        atrazine    herbicide        photosynthesis inhi…</span></span>
+<span><span class="co">#&gt; 3              2 direct        atrazine    herbicide        photosynthesis inhi…</span></span>
+<span><span class="co">#&gt; 4              0 direct        atrazine    herbicide        photosynthesis inhi…</span></span>
+<span><span class="co">#&gt; 5              0 direct        atrazine    herbicide        photosynthesis inhi…</span></span>
+<span><span class="co">#&gt; 6              0 direct        atrazine    herbicide        photosynthesis inhi…</span></span>
+<span><span class="co">#&gt; # ℹ 10 more variables: x_molecule_group &lt;chr&gt;, x_dt50 &lt;dbl&gt;, x_hc50 &lt;dbl&gt;,</span></span>
+<span><span class="co">#&gt; #   x_henry &lt;dbl&gt;, x_koc &lt;dbl&gt;, x_concentration_ug_L &lt;dbl&gt;, x_hydrology &lt;chr&gt;,</span></span>
+<span><span class="co">#&gt; #   x_exposition_type &lt;chr&gt;, x_temperature &lt;dbl&gt;, x_endpoint &lt;chr&gt;</span></span></code></pre></div>
+<p>Summarize the response variable:</p>
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/table.html" class="external-link">table</a></span><span class="op">(</span><span class="va">cosmix_dataset</span><span class="op">$</span><span class="va">y_effect_class</span><span class="op">)</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt;    0    1    2 </span></span>
+<span><span class="co">#&gt; 5584  515 1573</span></span></code></pre></div>
+<p>The response variable <code>y_effect_class</code> is encoded as:</p>
+<ul>
+<li>
+<code>0</code>: no effect</li>
+<li>
+<code>1</code>: slight effects</li>
+<li>
+<code>2</code>: clear effects</li>
+</ul>
 </div>
 </div>
   </main><aside class="col-md-3"><div class="license">
