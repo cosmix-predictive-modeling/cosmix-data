@@ -2,16 +2,17 @@
 
 ## Authors
 
-- **First Last**. Author, maintainer.
+- **Valerio Gherardi**. Author, maintainer.
+  [](https://orcid.org/0000-0002-8215-3013)
 
 ## Citation
 
-Last F (2026). *cosmix.data: What the Package Does (One Line, Title
-Case)*. R package version 0.0.0.9000.
+Gherardi V (2026). *cosmix.data: Datasets for the COSMIX analysis*. R
+package version 0.0.0.9000.
 
     @Manual{,
-      title = {cosmix.data: What the Package Does (One Line, Title Case)},
-      author = {First Last},
+      title = {cosmix.data: Datasets for the COSMIX analysis},
+      author = {Valerio Gherardi},
       year = {2026},
       note = {R package version 0.0.0.9000},
     }

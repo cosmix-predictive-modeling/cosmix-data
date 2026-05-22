@@ -1,7 +1,8 @@
-# cosmix.data: What the Package Does (One Line, Title Case)
+# cosmix.data: Datasets for the COSMIX analysis
 
-What the package does (one paragraph).
+Datasets for the COSMIX analysis.
 
 ## Author
 
-**Maintainer**: First Last <first.last@example.com>
+**Maintainer**: Valerio Gherardi <vgherard840@gmail.com>
+([ORCID](https://orcid.org/0000-0002-8215-3013))
