@@ -19,11 +19,21 @@ knitr::opts_chunk$set(
 [![R-CMD-check](https://github.com/cosmix-predictive-modeling/cosmix-data/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/cosmix-predictive-modeling/cosmix-data/actions/workflows/R-CMD-check.yaml)
 <!-- badges: end -->
 
-The goal of cosmix.data is to ...
+The goal of `cosmix.data` is to provide curated ecotoxicological datasets
+derived from the PERPEST database, intended for predictive modelling and
+ecological risk assessment applications.
+
+The package includes:
+
+- `cosmix_cases`: case-level ecotoxicological observations
+- `cosmix_pesticides`: pesticide metadata and physicochemical properties
+- `cosmix_references`: bibliographic references
+- `cosmix_dataset`: a modelling-ready dataset joining cases with pesticide
+  properties
 
 ## Installation
 
-You can install the development version of cosmix.data from [GitHub](https://github.com/) with:
+You can install the development version of `cosmix.data` from [GitHub](https://github.com/) with:
 
 ``` r
 # install.packages("pak")
@@ -32,25 +42,37 @@ pak::pak("cosmix-predictive-modeling/cosmix-data")
 
 ## Example
 
-This is a basic example which shows you how to solve a common problem:
+Load the package:
 
 ```{r example}
 library(cosmix.data)
-## basic example code
 ```
 
-What is special about using `README.Rmd` instead of just `README.md`? You can include R chunks like so:
+The main dataset provided by the package is `cosmix_dataset`, a clean
+modelling-ready dataset where each row corresponds to a case. A case is
+defined by the combination of pesticide, test conditions, endpoint, and
+effect type.
 
-```{r cars}
-summary(cars)
+Inspect the structure of the dataset:
+
+```{r}
+dplyr::glimpse(cosmix_dataset)
 ```
 
-You'll still need to render `README.Rmd` regularly, to keep `README.md` up-to-date. `devtools::build_readme()` is handy for this.
+Display the first rows:
 
-You can also embed plots, for example:
-
-```{r pressure, echo = FALSE}
-plot(pressure)
+```{r}
+head(cosmix_dataset)
 ```
 
-In that case, don't forget to commit and push the resulting figure files, so they display on GitHub and CRAN.
+Summarize the response variable:
+
+```{r}
+table(cosmix_dataset$y_effect_class)
+```
+
+The response variable `y_effect_class` is encoded as:
+
+- `0`: no effect
+- `1`: slight effects
+- `2`: clear effects
