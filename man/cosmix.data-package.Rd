@@ -4,12 +4,12 @@
 \name{cosmix.data-package}
 \alias{cosmix.data}
 \alias{cosmix.data-package}
-\title{cosmix.data: What the Package Does (One Line, Title Case)}
+\title{cosmix.data: Datasets for the COSMIX analysis}
 \description{
-What the package does (one paragraph).
+Datasets for the COSMIX analysis.
 }
 \author{
-\strong{Maintainer}: First Last \email{first.last@example.com}
+\strong{Maintainer}: Valerio Gherardi \email{vgherard840@gmail.com} (\href{https://orcid.org/0000-0002-8215-3013}{ORCID})
 
 }
 \keyword{internal}
