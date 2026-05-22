@@ -1,14 +1,10 @@
 #' References
 #'
-#' @description References
+#' @description Bibliographic references associated with the COSMIX/PERPEST cases.
 #'
 #' @format ## `cosmix_references`
-#' The cardinality of data is given by: ...
-#' The dataset features the following columns:
-#' \describe{
-#'  \item{Col 1}{Desc}
-#'  \item{Col 2}{Desc}
-#'  \item{Col 3}{Desc}
-#'  }
-#' @source <http://the.actual.data.source>
+#' The cardinality of the data is one row per bibliographic reference.
+#' Columns are inherited from the source references sheet.
+#'
+#' @source PERPEST database, May 2026 version.
 "cosmix_references"
