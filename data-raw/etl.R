@@ -88,22 +88,22 @@ cosmix_pesticides <- pesticides_raw |>
 # ------------------------------------------------------------- Transform: cases
 cosmix_cases <- cases_raw |>
   transmute(
-    endpoint_community_metabolism = `Community metabolism`,
-    endpoint_decomposition = Decomposition,
-    endpoint_periphyton = Periphyton,
-    endpoint_macrophytes = Macrophytes,
-    endpoint_fish_and_tadpoles = `Fish and tadpoles`,
-    endpoint_molluscs = Molluscs,
-    endpoint_insecta = Insecta,
-    endpoint_macrocrustacea = Macrocrustacea,
-    endpoint_other_macroinvertebrate_taxa = `Other macro-invertebrate taxa`,
-    endpoint_macroinvertebrates_comm = `Macro-invertebrates_comm`,
-    endpoint_rotifers = Rotifers,
-    endpoint_microcrustacea = Microcrustacea,
-    endpoint_other_zooplankton_taxa = `Other zooplankton taxa`,
-    endpoint_zooplankton_comm = Zooplankton_comm,
-    endpoint_phytoplankton = Phytoplankton,
-    endpoint_phytoplankton_comm = Phytoplankton_comm,
+    endpoint_community_metabolism = `Community metabolism` |> as.character(),
+    endpoint_decomposition = Decomposition |> as.character(),
+    endpoint_periphyton = Periphyton |> as.character(),
+    endpoint_macrophytes = Macrophytes |> as.character(),
+    endpoint_fish_and_tadpoles = `Fish and tadpoles` |> as.character(),
+    endpoint_molluscs = Molluscs |> as.character(),
+    endpoint_insecta = Insecta |> as.character(),
+    endpoint_macrocrustacea = Macrocrustacea |> as.character(),
+    endpoint_other_macroinvertebrate_taxa = `Other macro-invertebrate taxa` |> as.character(),
+    endpoint_macroinvertebrates_comm = `Macro-invertebrates_comm` |> as.character(),
+    endpoint_rotifers = Rotifers |> as.character(),
+    endpoint_microcrustacea = Microcrustacea |> as.character(),
+    endpoint_other_zooplankton_taxa = `Other zooplankton taxa` |> as.character(),
+    endpoint_zooplankton_comm = Zooplankton_comm |> as.character(),
+    endpoint_phytoplankton = Phytoplankton |> as.character(),
+    endpoint_phytoplankton_comm = Phytoplankton_comm |> as.character(),
     
     effect_type = tolower(Effect),
     pesticide = tolower(Pesticide),
@@ -118,10 +118,10 @@ cosmix_cases <- cases_raw |>
     climate = Climate,
     season = Season,
     comm_noec = `Conc_µg/L`,
-    applications = Applic,
-    has_macrophytes = `Macrophytes (Y/N)`,
+    applications = Applic |> as.integer(),
+    has_macrophytes = `Macrophytes (Y/N)` |> as.logical(),
     replicates = suppressWarnings( as.numeric(Replicates) ),
-    pretreatment_period_day = Pretreatment_period_day,
+    pretreatment_period_day = Pretreatment_period_day |> as.integer(),
     volume_L = suppressWarnings( as.numeric(Volume_L) ),
     water_type = `Water type`,
     sediment_type = Sediment,
@@ -129,8 +129,8 @@ cosmix_cases <- cases_raw |>
     location = Location,
     cosm_type = Cosm,
     
-    duration_day = Duration_days,
-    duration_perpest = Duration_perpest,
+    duration_day = Duration_days |> as.double(),
+    duration_perpest = Duration_perpest |> as.double(),
     analysis_method_comm = Analysis_method_Comm,
     analysis_method_pop = Analysis_method_Pop,
     dataset = Database,
@@ -142,15 +142,16 @@ cosmix_cases <- cases_raw |>
     cols = starts_with("endpoint_"),
     names_to = "endpoint",
     names_transform = \(x) gsub("endpoint_", "", x),
-    values_to = "effect_class_raw"
+    values_to = "effect_class_raw",
+    values_ptypes = character()
   ) |>
   filter(!is.na(effect_class_raw)) |>
   mutate(
     effect_class = case_when(
-      effect_class_raw %in% c("-1", "1") ~ 0,
-      effect_class_raw %in% c("-2", "2") ~ 1,
-      effect_class_raw %in% c("-5", "-4", "-3", "3", "4", "5") ~ 2,
-      TRUE ~ NA_real_
+      effect_class_raw %in% c("-1", "1") ~ "0",
+      effect_class_raw %in% c("-2", "2") ~ "1",
+      effect_class_raw %in% c("-5", "-4", "-3", "3", "4", "5") ~ "2",
+      TRUE ~ NA_character_
     )
   )
 
