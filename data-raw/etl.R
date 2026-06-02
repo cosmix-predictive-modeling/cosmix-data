@@ -3,50 +3,50 @@ renv::use(
   cellranger  = "cellranger@1.1.0",
   cli         = "cli@3.6.5",
   clipr       = "clipr@0.8.0",
-  cpp11       = "cpp11@0.5.2",
+  cpp11       = "cpp11@0.5.3",
   crayon      = "crayon@1.5.3",
   credentials = "credentials@2.0.3",
   curl        = "curl@7.0.0",
   desc        = "desc@1.4.3",
-  dplyr       = "dplyr@1.1.4",
+  dplyr       = "dplyr@1.2.0",
   fs          = "fs@1.6.6",
   generics    = "generics@0.1.4",
-  gert        = "gert@2.1.5",
+  gert        = "gert@2.3.1",
   gh          = "gh@1.5.0",
   gitcreds    = "gitcreds@0.1.2",
   glue        = "glue@1.8.0",
   hms         = "hms@1.1.4",
-  httr2       = "httr2@1.2.1",
+  httr2       = "httr2@1.2.2",
   ini         = "ini@0.3.1",
   jsonlite    = "jsonlite@2.0.0",
-  lifecycle   = "lifecycle@1.0.4",
+  lifecycle   = "lifecycle@1.0.5",
   magrittr    = "magrittr@2.0.4",
   openssl     = "openssl@2.3.4",
   pillar      = "pillar@1.11.1",
   pkgconfig   = "pkgconfig@2.0.3",
   prettyunits = "prettyunits@1.2.0",
   progress    = "progress@1.2.3",
-  purrr       = "purrr@1.2.0",
+  purrr       = "purrr@1.2.1",
   R6          = "R6@2.6.1",
-  rappdirs    = "rappdirs@0.3.3",
+  rappdirs    = "rappdirs@0.3.4",
   readxl      = "readxl@1.4.5",
   rematch     = "rematch@2.0.0",
-  renv        = "renv@1.1.5",
-  rlang       = "rlang@1.1.6",
+  renv        = "renv@1.1.7",
+  rlang       = "rlang@1.1.7",
   rprojroot   = "rprojroot@2.1.1",
-  rstudioapi  = "rstudioapi@0.17.1",
+  rstudioapi  = "rstudioapi@0.18.0",
   stringi     = "stringi@1.8.7",
   stringr     = "stringr@1.6.0",
   sys         = "sys@3.4.3",
-  tibble      = "tibble@3.3.0",
-  tidyr       = "tidyr@1.3.1",
+  tibble      = "tibble@3.3.1",
+  tidyr       = "tidyr@1.3.2",
   tidyselect  = "tidyselect@1.2.1",
   usethis     = "usethis@3.2.1",
   utf8        = "utf8@1.2.6",
-  vctrs       = "vctrs@0.6.5",
+  vctrs       = "vctrs@0.7.1",
   whisker     = "whisker@0.4.1",
   withr       = "withr@3.0.2",
-  yaml        = "yaml@2.3.10",
+  yaml        = "yaml@2.3.12",
   zip         = "zip@2.3.3"
 )
 
@@ -160,34 +160,6 @@ cosmix_cases <- cases_raw |>
 cosmix_references <- references_raw
 
 
-
-# ------------------------------------------------------ Transform: main dataset
-
-cosmix_dataset <- cosmix_cases |>
-  inner_join(cosmix_pesticides, by = "casrn", relationship = "many-to-one") |>
-  transmute(
-    y_effect_class = effect_class,
-    
-    x_effect_type = effect_type,
-    
-    x_pesticide = pesticide.y,              # Take this from cosmix_pesticides
-    x_pesticide_type = pesticide_type.y,    # Take this from cosmix_pesticides
-    x_tmoa = tmoa,
-    x_molecule_group = molecule_group,
-    x_dt50 = dt50,
-    x_hc50 = hc50,
-    x_henry = henry,
-    x_koc = koc,
-    
-    x_concentration_ug_L = concentration_ug_L,
-    x_hydrology = hydrology,
-    x_exposition_type = exposition_type,
-    x_temperature = temperature,
-    x_endpoint = endpoint
-)
-
-
-
 ################################################################################
 # Load #########################################################################
 ################################################################################
@@ -195,4 +167,3 @@ cosmix_dataset <- cosmix_cases |>
 usethis::use_data(cosmix_cases, overwrite = TRUE)
 usethis::use_data(cosmix_pesticides, overwrite = TRUE)
 usethis::use_data(cosmix_references, overwrite = TRUE)
-usethis::use_data(cosmix_dataset, overwrite = TRUE)
