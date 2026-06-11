@@ -7,60 +7,58 @@
 \format{
 \subsection{\code{cosmix_cases}}{
 
-The cardinality of the data is one row per case, where a case is defined by
-the combination of pesticide, test conditions, endpoint, and effect type.
-For example, a study testing two concentrations of one pesticide on two
-endpoints and reporting both direct and indirect effects contributes
-2 x 2 x 2 = 8 cases.
+A data frame with one row per case-endpoint combination with a reported
+effect class.
+
 The dataset features the following columns:
 \describe{
-\item{endpoint}{Ecological endpoint.}
-\item{effect_class_raw}{Original effect class value from the source data.}
-\item{effect_class}{Recoded effect class: 0 = no effect, 1 = slight effects, 2 = clear effects.}
-\item{effect_type}{Type of effect, e.g. direct or indirect.}
+\item{case_id}{Case identifier from the source database.}
 \item{pesticide}{Pesticide name, in lower case.}
-\item{pesticide_type}{Pesticide type, in lower case.}
-\item{concentration_ug_L}{Pesticide concentration, in micrograms per litre.}
+\item{pesticide_cas}{CAS Registry Number.}
+\item{pesticide_type}{Pesticide type.}
+\item{pesticide_tmoa}{Pesticide toxic mode of action.}
+\item{pesticide_molecule_group}{Pesticide molecule group.}
+\item{dt5}{Water degradation half-life, using experimental values when available and FOOTPRINT values otherwise.}
+\item{henry}{Henry's law coefficient at 25 degrees C, in Pa m3 mol-1.}
+\item{koc}{Organic carbon-water partition coefficient, in L kg-1.}
+\item{log_kow}{Octanol-water partition coefficient, expressed as log Kow.}
 \item{hydrology}{Hydrological regime.}
-\item{exposition_type}{Exposure type.}
-\item{temperature}{Temperature.}
-\item{casrn}{CAS Registry Number.}
+\item{exposure_type}{Exposure type.}
+\item{indoor_outdoor}{Whether the experiment was conducted indoors or outdoors.}
 \item{climate}{Climate classification.}
-\item{season}{Season.}
-\item{comm_noec}{Community-level NOEC-like concentration field from the source data.}
-\item{applications}{Number or description of pesticide applications.}
+\item{temperature}{Temperature.}
+\item{sediment_type}{Whether sediment was present.}
+\item{nutrient_add}{Whether nutrients were added.}
 \item{has_macrophytes}{Whether macrophytes were present.}
-\item{replicates}{Number of replicates.}
-\item{pretreatment_period_day}{Pretreatment period, in days.}
 \item{volume_L}{Experimental system volume, in litres.}
-\item{water_type}{Water type.}
-\item{sediment_type}{Sediment type.}
-\item{nutrient_add}{Nutrient addition.}
-\item{location}{Study location.}
 \item{cosm_type}{Type of cosm experiment.}
 \item{duration_day}{Experiment duration, in days.}
-\item{duration_perpest}{PERPEST duration category or field.}
-\item{analysis_method_comm}{Community-level analysis method.}
-\item{analysis_method_pop}{Population-level analysis method.}
-\item{dataset}{Source database.}
-\item{case_id}{Case identifier.}
+\item{duration_perpest}{PERPEST exposure duration field or category.}
+\item{hc50_perpest}{PERPEST HC50 value, in micrograms per litre.}
+\item{applications}{Number of pesticide applications.}
+\item{concentration_ug_L}{Pesticide concentration, in micrograms per litre.}
+\item{effect_type}{Type of effect, converted to lower case.}
 \item{reference_id}{Reference identifier.}
-\item{reference}{Bibliographic reference.}
+\item{endpoint}{Ecological endpoint, derived from the original endpoint-specific columns.}
+\item{effect_class_raw}{Original effect class value from the source data.}
+\item{effect_class}{Recoded effect class: 0 = no effect, 1 = slight effects, 2 = clear effects.}
 }
 }
 }
 \source{
-PERPEST database, May 2026 version.
+PERPEST database, June 2026 version.
 }
 \usage{
 cosmix_cases
 }
 \description{
-Case-level records extracted from the PERPEST (extended)
-database.
+Case-level records extracted from the extended PERPEST database.
 }
 \details{
 Cases originating from the same study may be statistically dependent.
-The dataset treats them as separate observations.
+The dataset treats them as separate observations. The recoding of
+\code{effect_class} maps absolute source-effect magnitudes to three classes:
+source values \code{-1} and \code{1} to \code{0}, \code{-2} and \code{2} to \code{1}, and values
+\code{-5}, \code{-4}, \code{-3}, \code{3}, \code{4}, and \code{5} to \code{2}.
 }
 \keyword{datasets}

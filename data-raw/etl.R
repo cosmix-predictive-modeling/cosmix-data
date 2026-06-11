@@ -59,11 +59,11 @@ library(dplyr)
 ################################################################################
 
 filename <- "Perpest database Oct 2024_EN_Jesus_Nov2025_Andreu.xlsx"
-path <- file.path("data-raw/raw", filename)
+path     <- file.path("data-raw/raw", filename)
 
-cases_raw <- readxl::read_xlsx(path, sheet = "Database")
-pesticides_raw <- readxl::read_xlsx(path, sheet = "New Physico-chem")
-references_raw <- readxl::read_xlsx(path, sheet = "References")
+predictors_raw <- readxl::read_xlsx(path, sheet = "Predictors")
+effects_raw    <- readxl::read_xlsx(path, sheet = "Effects")
+db_raw         <- readxl::read_xlsx(path, sheet = "Database")
 
 
 
@@ -71,24 +71,53 @@ references_raw <- readxl::read_xlsx(path, sheet = "References")
 # Transform ####################################################################
 ################################################################################
 
-# -------------------------------------------------------- Transform: pesticides
-cosmix_pesticides <- pesticides_raw |>
+
+# -------------------------------------------------------- Transform: predictors
+cosmix_predictors <- predictors_raw |>
+  
+  # Fix a few misspellings in dataset
+  mutate(
+    ifelse(Pesticide == "Diﬂubenzuron", "Diflubenzuron", Pesticide)
+    ) |>
+  
   transmute(
-    pesticide = tolower(FullName),
-    pesticide_type = tolower(Type_sub),
-    tmoa = tolower(`Mode of action`),
-    molecule_group = tolower(`Molecule group`),
-    dt50 = `DT50 (d)` ,
-    hc50 = `HC50 (µg/L)`,
+    case_id = `Case No.`,
+    pesticide = tolower(Pesticide),
+    pesticide_cas = CAS,
+    pesticide_type = Pesticide_type,
+    pesticide_tmoa = `Mode of action`,
+    pesticide_molecule_group = `Molecule group`,
+    dt5 = coalesce(`DT50w (d) EXP`, `DT50w (d) FOOTPRINT`),
     henry = `Henry law coefficient 25 degrees C (Pa/m3/mol)`,
     koc = `Koc (L/Kg)`,
-    casrn = CAS
+    log_kow = `log Kow`,
+    
+    hydrology = Hydrology,
+    exposure_type = `Exposure type`,
+    indoor_outdoor = `Indoor/Outdoor`,
+    climate = Climate,
+    temperature = Temperature,
+    sediment_type = `Sediment (Y/N)` |> as.logical(),
+    nutrient_add = `Nutrients (Y/N)` |> as.logical(),
+    has_macrophytes = `Macrophytes (Y/N)` |> as.logical(),
+    volume_L = suppressWarnings( as.numeric(`Volume (L)`) ),
+    cosm_type = `Cosm type`,
+    duration_day = `Experiment Duration (d)`,
+    duration_perpest = `Exposure Duration PERPEST (d)`,
+     
+    hc50_perpest = `HC50 (µg/L) PERPEST`,
+    applications = `Num. Applic.` |> as.integer(),
+    concentration_ug_L = `Conc. (µg/L)`,
   )
-
+   
 # ------------------------------------------------------------- Transform: cases
-cosmix_cases <- cases_raw |>
+cosmix_effects <- effects_raw |>
   transmute(
+    case_id = `Case No.`,
+    effect_type = tolower(Effect),
+    
     endpoint_community_metabolism = `Community metabolism` |> as.character(),
+    endpoint_clorophyll_a = `Chlorophyll-a` |> as.character(),
     endpoint_decomposition = Decomposition |> as.character(),
     endpoint_periphyton = Periphyton |> as.character(),
     endpoint_macrophytes = Macrophytes |> as.character(),
@@ -104,39 +133,16 @@ cosmix_cases <- cases_raw |>
     endpoint_zooplankton_comm = Zooplankton_comm |> as.character(),
     endpoint_phytoplankton = Phytoplankton |> as.character(),
     endpoint_phytoplankton_comm = Phytoplankton_comm |> as.character(),
-    
-    effect_type = tolower(Effect),
-    pesticide = tolower(Pesticide),
-    pesticide_type = tolower(Pesticide_type),
-    concentration_ug_L = `Conc_µg/L`,
-    hydrology = tolower(Hydrology),
-    exposition_type = tolower(Expos) |>
-      (\(x) ifelse(x == "constant/chronic", "constant", x))(),
-    temperature = suppressWarnings( as.numeric(Temperature) ),
-    
-    casrn = CASRN,
-    climate = Climate,
-    season = Season,
-    comm_noec = `Conc_µg/L`,
-    applications = Applic |> as.integer(),
-    has_macrophytes = `Macrophytes (Y/N)` |> as.logical(),
-    replicates = suppressWarnings( as.numeric(Replicates) ),
-    pretreatment_period_day = Pretreatment_period_day |> as.integer(),
-    volume_L = suppressWarnings( as.numeric(Volume_L) ),
-    water_type = `Water type`,
-    sediment_type = Sediment,
-    nutrient_add = Nutrient_add,
-    location = Location,
-    cosm_type = Cosm,
-    
-    duration_day = Duration_days |> as.double(),
-    duration_perpest = Duration_perpest |> as.double(),
-    analysis_method_comm = Analysis_method_Comm,
-    analysis_method_pop = Analysis_method_Pop,
-    dataset = Database,
-    case_id = `Case No.`,
-    reference_id = RefNo,
-    reference = Reference
+  )
+
+cosmix_references <- db_raw |>
+  transmute(case_id = `Case No.`, reference_id = RefNo)
+
+
+
+cosmix_cases <- inner_join(
+  cosmix_predictors, cosmix_effects, cosmix_references,
+  by = "case_id"
   ) |>
   tidyr::pivot_longer(
     cols = starts_with("endpoint_"),
@@ -157,7 +163,6 @@ cosmix_cases <- cases_raw |>
 
 # -------------------------------------------------------- Transform: references
 
-cosmix_references <- references_raw
 
 
 ################################################################################
@@ -165,5 +170,3 @@ cosmix_references <- references_raw
 ################################################################################
 
 usethis::use_data(cosmix_cases, overwrite = TRUE)
-usethis::use_data(cosmix_pesticides, overwrite = TRUE)
-usethis::use_data(cosmix_references, overwrite = TRUE)
