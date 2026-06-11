@@ -8,7 +8,7 @@ renv::use(
   credentials = "credentials@2.0.3",
   curl        = "curl@7.0.0",
   desc        = "desc@1.4.3",
-  dplyr       = "dplyr@1.2.0",
+  dplyr       = "dplyr@1.2.1",
   fs          = "fs@1.6.6",
   generics    = "generics@0.1.4",
   gert        = "gert@2.3.1",
@@ -61,9 +61,9 @@ library(dplyr)
 filename <- "Perpest database Oct 2024_EN_Jesus_Nov2025_Andreu.xlsx"
 path <- file.path("data-raw/raw", filename)
 
-cases_raw <- readxl::read_xlsx(path, sheet = 2)
-pesticides_raw <- readxl::read_xlsx(path, sheet = 1)
-references_raw <- readxl::read_xlsx(path, sheet = 3)
+cases_raw <- readxl::read_xlsx(path, sheet = "Database")
+pesticides_raw <- readxl::read_xlsx(path, sheet = "New Physico-chem")
+references_raw <- readxl::read_xlsx(path, sheet = "References")
 
 
 
@@ -78,10 +78,10 @@ cosmix_pesticides <- pesticides_raw |>
     pesticide_type = tolower(Type_sub),
     tmoa = tolower(`Mode of action`),
     molecule_group = tolower(`Molecule group`),
-    dt50 = DT50,
-    hc50 = HC50,
-    henry = Henry,
-    koc = Koc,
+    dt50 = `DT50 (d)` ,
+    hc50 = `HC50 (µg/L)`,
+    henry = `Henry law coefficient 25 degrees C (Pa/m3/mol)`,
+    koc = `Koc (L/Kg)`,
     casrn = CAS
   )
 
