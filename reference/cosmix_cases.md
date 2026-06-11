@@ -1,6 +1,6 @@
 # Cases
 
-Case-level records extracted from the PERPEST (extended) database.
+Case-level records extracted from the extended PERPEST database.
 
 ## Usage
 
@@ -12,105 +12,87 @@ cosmix_cases
 
 ### `cosmix_cases`
 
-The cardinality of the data is one row per case, where a case is defined
-by the combination of pesticide, test conditions, endpoint, and effect
-type. For example, a study testing two concentrations of one pesticide
-on two endpoints and reporting both direct and indirect effects
-contributes 2 x 2 x 2 = 8 cases. The dataset features the following
-columns:
+A data frame with one row per case-endpoint combination with a reported
+effect class.
 
-- endpoint:
+The dataset features the following columns:
 
-  Ecological endpoint.
+- case_id:
 
-- effect_class_raw:
-
-  Original effect class value from the source data.
-
-- effect_class:
-
-  Recoded effect class: 0 = no effect, 1 = slight effects, 2 = clear
-  effects.
-
-- effect_type:
-
-  Type of effect, e.g. direct or indirect.
+  Case identifier from the source database.
 
 - pesticide:
 
   Pesticide name, in lower case.
 
+- pesticide_cas:
+
+  CAS Registry Number.
+
 - pesticide_type:
 
-  Pesticide type, in lower case.
+  Pesticide type.
 
-- concentration_ug_L:
+- pesticide_tmoa:
 
-  Pesticide concentration, in micrograms per litre.
+  Pesticide toxic mode of action.
+
+- pesticide_molecule_group:
+
+  Pesticide molecule group.
+
+- dt5:
+
+  Water degradation half-life, using experimental values when available
+  and FOOTPRINT values otherwise.
+
+- henry:
+
+  Henry's law coefficient at 25 degrees C, in Pa m3 mol-1.
+
+- koc:
+
+  Organic carbon-water partition coefficient, in L kg-1.
+
+- log_kow:
+
+  Octanol-water partition coefficient, expressed as log Kow.
 
 - hydrology:
 
   Hydrological regime.
 
-- exposition_type:
+- exposure_type:
 
   Exposure type.
 
-- temperature:
+- indoor_outdoor:
 
-  Temperature.
-
-- casrn:
-
-  CAS Registry Number.
+  Whether the experiment was conducted indoors or outdoors.
 
 - climate:
 
   Climate classification.
 
-- season:
+- temperature:
 
-  Season.
+  Temperature.
 
-- comm_noec:
+- sediment_type:
 
-  Community-level NOEC-like concentration field from the source data.
+  Whether sediment was present.
 
-- applications:
+- nutrient_add:
 
-  Number or description of pesticide applications.
+  Whether nutrients were added.
 
 - has_macrophytes:
 
   Whether macrophytes were present.
 
-- replicates:
-
-  Number of replicates.
-
-- pretreatment_period_day:
-
-  Pretreatment period, in days.
-
 - volume_L:
 
   Experimental system volume, in litres.
-
-- water_type:
-
-  Water type.
-
-- sediment_type:
-
-  Sediment type.
-
-- nutrient_add:
-
-  Nutrient addition.
-
-- location:
-
-  Study location.
 
 - cosm_type:
 
@@ -122,37 +104,50 @@ columns:
 
 - duration_perpest:
 
-  PERPEST duration category or field.
+  PERPEST exposure duration field or category.
 
-- analysis_method_comm:
+- hc50_perpest:
 
-  Community-level analysis method.
+  PERPEST HC50 value, in micrograms per litre.
 
-- analysis_method_pop:
+- applications:
 
-  Population-level analysis method.
+  Number of pesticide applications.
 
-- dataset:
+- concentration_ug_L:
 
-  Source database.
+  Pesticide concentration, in micrograms per litre.
 
-- case_id:
+- effect_type:
 
-  Case identifier.
+  Type of effect, converted to lower case.
 
 - reference_id:
 
   Reference identifier.
 
-- reference:
+- endpoint:
 
-  Bibliographic reference.
+  Ecological endpoint, derived from the original endpoint-specific
+  columns.
+
+- effect_class_raw:
+
+  Original effect class value from the source data.
+
+- effect_class:
+
+  Recoded effect class: 0 = no effect, 1 = slight effects, 2 = clear
+  effects.
 
 ## Source
 
-PERPEST database, May 2026 version.
+PERPEST database, June 2026 version.
 
 ## Details
 
 Cases originating from the same study may be statistically dependent.
-The dataset treats them as separate observations.
+The dataset treats them as separate observations. The recoding of
+`effect_class` maps absolute source-effect magnitudes to three classes:
+source values `-1` and `1` to `0`, `-2` and `2` to `1`, and values `-5`,
+`-4`, `-3`, `3`, `4`, and `5` to `2`.
