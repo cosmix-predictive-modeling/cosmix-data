@@ -1,4 +1,4 @@
-renv::activate("data-raw/renv")
+source("data-raw/renv/activate.R")
 
 library(dplyr)
 
@@ -145,9 +145,6 @@ cosmix_cases <- inner_join(
       TRUE ~ NA_character_
     )
   )
-
-# -------------------------------------------------------- Transform: references
-
 
 
 ################################################################################
