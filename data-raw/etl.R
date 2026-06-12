@@ -1,58 +1,6 @@
-renv::use(
-  askpass     = "askpass@1.2.1",
-  cellranger  = "cellranger@1.1.0",
-  cli         = "cli@3.6.5",
-  clipr       = "clipr@0.8.0",
-  cpp11       = "cpp11@0.5.3",
-  crayon      = "crayon@1.5.3",
-  credentials = "credentials@2.0.3",
-  curl        = "curl@7.0.0",
-  desc        = "desc@1.4.3",
-  dplyr       = "dplyr@1.2.1",
-  fs          = "fs@1.6.6",
-  generics    = "generics@0.1.4",
-  gert        = "gert@2.3.1",
-  gh          = "gh@1.5.0",
-  gitcreds    = "gitcreds@0.1.2",
-  glue        = "glue@1.8.0",
-  hms         = "hms@1.1.4",
-  httr2       = "httr2@1.2.2",
-  ini         = "ini@0.3.1",
-  jsonlite    = "jsonlite@2.0.0",
-  lifecycle   = "lifecycle@1.0.5",
-  magrittr    = "magrittr@2.0.4",
-  openssl     = "openssl@2.3.4",
-  pillar      = "pillar@1.11.1",
-  pkgconfig   = "pkgconfig@2.0.3",
-  prettyunits = "prettyunits@1.2.0",
-  progress    = "progress@1.2.3",
-  purrr       = "purrr@1.2.1",
-  R6          = "R6@2.6.1",
-  rappdirs    = "rappdirs@0.3.4",
-  readxl      = "readxl@1.4.5",
-  rematch     = "rematch@2.0.0",
-  renv        = "renv@1.1.7",
-  rlang       = "rlang@1.1.7",
-  rprojroot   = "rprojroot@2.1.1",
-  rstudioapi  = "rstudioapi@0.18.0",
-  stringi     = "stringi@1.8.7",
-  stringr     = "stringr@1.6.0",
-  sys         = "sys@3.4.3",
-  tibble      = "tibble@3.3.1",
-  tidyr       = "tidyr@1.3.2",
-  tidyselect  = "tidyselect@1.2.1",
-  usethis     = "usethis@3.2.1",
-  utf8        = "utf8@1.2.6",
-  vctrs       = "vctrs@0.7.1",
-  whisker     = "whisker@0.4.1",
-  withr       = "withr@3.0.2",
-  yaml        = "yaml@2.3.12",
-  zip         = "zip@2.3.3"
-)
+renv::activate("data-raw/renv")
 
 library(dplyr)
-
-
 
 ################################################################################
 # Extract ######################################################################
@@ -71,23 +19,29 @@ db_raw         <- readxl::read_xlsx(path, sheet = "Database")
 # Transform ####################################################################
 ################################################################################
 
-
 # -------------------------------------------------------- Transform: predictors
 cosmix_predictors <- predictors_raw |>
   
   # Fix a few misspellings in dataset
   mutate(
-    ifelse(Pesticide == "Diﬂubenzuron", "Diflubenzuron", Pesticide)
+    Pesticide = case_when(
+      Pesticide == "Diﬂubenzuron" ~ "Diflubenzuron", 
+      TRUE ~ Pesticide
+      ),
+    Pesticide_type = case_when(
+      Pesticide == "Atrazine" & Pesticide_type == "Insecticide" ~ "Herbicide", 
+      TRUE ~ Pesticide_type
+      )
     ) |>
   
   transmute(
     case_id = `Case No.`,
     pesticide = tolower(Pesticide),
-    pesticide_cas = CAS,
-    pesticide_type = Pesticide_type,
+    pesticide_cas = gsub("[^0-9]", "", CAS),
+    pesticide_type = tolower(Pesticide_type),
     pesticide_tmoa = `Mode of action`,
     pesticide_molecule_group = `Molecule group`,
-    dt5 = coalesce(`DT50w (d) EXP`, `DT50w (d) FOOTPRINT`),
+    dt50 = coalesce(`DT50w (d) EXP`, `DT50w (d) FOOTPRINT`),
     henry = `Henry law coefficient 25 degrees C (Pa/m3/mol)`,
     koc = `Koc (L/Kg)`,
     log_kow = `log Kow`,
@@ -109,6 +63,37 @@ cosmix_predictors <- predictors_raw |>
     applications = `Num. Applic.` |> as.integer(),
     concentration_ug_L = `Conc. (µg/L)`,
   )
+
+# Compute HC50s through {ssdbuilder}
+compute_hc50 <- function(compound_type) {
+  cosmix_predictors |>
+    filter(pesticide_type == compound_type) |>
+    with(pesticide_cas) |>
+    unique() |>
+    gsub(pattern = "-", replacement = "", x = _, fixed = TRUE) |>
+    ssdbuilder::build_ssd(compound_type = compound_type) |>
+    transmute(
+      pesticide_cas = as.character(compound_cas),
+      hc50 = 10 ^ (mu_log10_mg_L),
+      ssd_type
+    ) |>
+    tidyr::pivot_wider(
+      id_cols = pesticide_cas,
+      values_from = hc50,
+      names_from = ssd_type,
+      names_prefix = "hc50_"
+      )
+}
+
+hc50_df <- bind_rows(compute_hc50("fungicide"),
+                     compute_hc50("herbicide"),
+                     compute_hc50("insecticide")
+                     )
+
+cosmix_predictors <- cosmix_predictors |>
+  left_join(hc50_df, by = "pesticide_cas")
+
+
    
 # ------------------------------------------------------------- Transform: cases
 cosmix_effects <- effects_raw |>
