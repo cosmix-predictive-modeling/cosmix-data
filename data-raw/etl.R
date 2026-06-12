@@ -1,5 +1,4 @@
-source("data-raw/renv/activate.R")
-
+renv::load("data-raw/")
 library(dplyr)
 
 ################################################################################
@@ -125,10 +124,9 @@ cosmix_references <- db_raw |>
 
 
 
-cosmix_cases <- inner_join(
-  cosmix_predictors, cosmix_effects, cosmix_references,
-  by = "case_id"
-  ) |>
+cosmix_cases <- cosmix_predictors |> 
+  inner_join(cosmix_effects, by = "case_id") |>
+  inner_join(cosmix_references, by = "case_id") |>
   tidyr::pivot_longer(
     cols = starts_with("endpoint_"),
     names_to = "endpoint",
