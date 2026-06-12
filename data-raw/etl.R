@@ -73,7 +73,7 @@ compute_hc50 <- function(compound_type) {
     ssdbuilder::build_ssd(compound_type = compound_type) |>
     transmute(
       pesticide_cas = as.character(compound_cas),
-      hc50 = 10 ^ (mu_log10_mg_L),
+      hc50 = (10 ^ (mu_log10_mg_L)) * 1e3,
       ssd_type
     ) |>
     tidyr::pivot_wider(
