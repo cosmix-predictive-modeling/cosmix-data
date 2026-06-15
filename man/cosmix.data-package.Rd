@@ -11,5 +11,10 @@ Datasets for the COSMIX analysis.
 \author{
 \strong{Maintainer}: Valerio Gherardi \email{vgherard840@gmail.com} (\href{https://orcid.org/0000-0002-8215-3013}{ORCID})
 
+Authors:
+\itemize{
+  \item Valerio Gherardi \email{vgherard840@gmail.com} (\href{https://orcid.org/0000-0002-8215-3013}{ORCID})
+}
+
 }
 \keyword{internal}
