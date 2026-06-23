@@ -57,9 +57,9 @@ cosmix_predictors <- predictors_raw |>
     cosm_type = `Cosm type`,
     duration_day = `Experiment Duration (d)`,
     duration_perpest = `Exposure Duration PERPEST (d)`,
+    applications = `Num. Applic.` |> as.integer(),
      
     hc50_perpest = `HC50 (µg/L) PERPEST`,
-    applications = `Num. Applic.` |> as.integer(),
     concentration_ug_L = `Conc. (µg/L)`,
   )
 
