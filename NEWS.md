@@ -1,5 +1,7 @@
 # cosmix.data (development version)
 
+* Update SSD data with with `{ssdbuilder}` v0.3.5.
+
 # cosmix.data 0.2.0
 
 * SSD data updated with `{ssdbuilder}` v0.3.4.
