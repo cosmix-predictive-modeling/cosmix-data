@@ -8,11 +8,11 @@
 ## Citation
 
 Gherardi V (2026). *cosmix.data: Datasets for the COSMIX analysis*. R
-package version 0.2.1.
+package version 0.2.2.
 
     @Manual{,
       title = {cosmix.data: Datasets for the COSMIX analysis},
       author = {Valerio Gherardi},
       year = {2026},
-      note = {R package version 0.2.1},
+      note = {R package version 0.2.2},
     }
