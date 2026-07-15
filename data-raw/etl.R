@@ -34,33 +34,33 @@ cosmix_predictors <- predictors_raw |>
     ) |>
   
   transmute(
-    case_id = `Case No.`,
-    pesticide = tolower(Pesticide),
-    pesticide_cas = gsub("[^0-9]", "", CAS),
-    pesticide_type = tolower(Pesticide_type),
-    pesticide_tmoa = `Mode of action`,
-    pesticide_molecule_group = `Molecule group`,
-    dt50 = coalesce(`DT50w (d) EXP`, `DT50w (d) FOOTPRINT`),
-    henry = `Henry law coefficient 25 degrees C (Pa/m3/mol)`,
-    koc = `Koc (L/Kg)`,
-    log_kow = `log Kow`,
+    case_id = `Case No.` |> as.character(),
+    pesticide = tolower(Pesticide) |> as.character(),
+    pesticide_cas = gsub("[^0-9]", "", CAS) |> as.character(),
+    pesticide_type = tolower(Pesticide_type) |> as.character(),
+    pesticide_tmoa = `Mode of action` |> as.character(),
+    pesticide_molecule_group = `Molecule group` |> as.character(),
+    dt50 = coalesce(`DT50w (d) EXP`, `DT50w (d) FOOTPRINT`) |> as.numeric(),
+    henry = `Henry law coefficient 25 degrees C (Pa/m3/mol)` |> as.numeric(),
+    koc = `Koc (L/Kg)` |> as.numeric(),
+    log_kow = `log Kow` |> as.numeric(),
     
-    hydrology = Hydrology,
-    exposure_type = `Exposure type`,
-    indoor_outdoor = `Indoor/Outdoor`,
-    climate = Climate,
-    temperature = Temperature,
+    hydrology = Hydrology |> as.character(),
+    exposure_type = `Exposure type` |> as.character(),
+    indoor_outdoor = `Indoor/Outdoor` |> as.character(),
+    climate = Climate |> as.character(),
+    temperature = Temperature |> as.numeric(),
     sediment_type = `Sediment (Y/N)` |> as.logical(),
     nutrient_add = `Nutrients (Y/N)` |> as.logical(),
     has_macrophytes = `Macrophytes (Y/N)` |> as.logical(),
     volume_L = suppressWarnings( as.numeric(`Volume (L)`) ),
-    cosm_type = `Cosm type`,
-    duration_day = `Experiment Duration (d)`,
-    duration_perpest = `Exposure Duration PERPEST (d)`,
+    cosm_type = `Cosm type` |> as.character(),
+    duration_day = `Experiment Duration (d)` |> as.numeric(),
+    duration_perpest = `Exposure Duration PERPEST (d)` |> as.numeric(),
     applications = `Num. Applic.` |> as.integer(),
      
-    hc50_perpest = `HC50 (µg/L) PERPEST`,
-    concentration_ug_L = `Conc. (µg/L)`,
+    hc50_perpest = `HC50 (µg/L) PERPEST` |> as.numeric(),
+    concentration_ug_L = `Conc. (µg/L)` |> as.numeric(),
   )
 
 # Compute HC50s through {ssdbuilder}
@@ -97,8 +97,8 @@ cosmix_predictors <- cosmix_predictors |>
 # ------------------------------------------------------------- Transform: cases
 cosmix_effects <- effects_raw |>
   transmute(
-    case_id = `Case No.`,
-    effect_type = tolower(Effect),
+    case_id = `Case No.` |> as.character(),
+    effect_type = tolower(Effect) |> as.character(),
     
     endpoint_community_metabolism = `Community metabolism` |> as.character(),
     endpoint_clorophyll_a = `Chlorophyll-a` |> as.character(),
@@ -120,7 +120,10 @@ cosmix_effects <- effects_raw |>
   )
 
 cosmix_references <- db_raw |>
-  transmute(case_id = `Case No.`, reference_id = RefNo)
+  transmute(
+    case_id = `Case No.` |> as.character(), 
+    reference_id = RefNo |> as.character()
+  )
 
 
 
