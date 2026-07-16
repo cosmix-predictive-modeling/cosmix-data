@@ -1,3 +1,5 @@
+# cosmix.data (development version)
+
 # cosmix.data 0.2.2
 
 * Corrected column types in dataset.
