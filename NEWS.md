@@ -1,5 +1,7 @@
 # cosmix.data (development version)
 
+* Update SSD data with with `{ssdbuilder}` v0.4.0.
+
 # cosmix.data 0.2.2
 
 * Corrected column types in dataset.

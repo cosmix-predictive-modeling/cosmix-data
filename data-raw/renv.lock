@@ -2056,7 +2056,7 @@
     },
     "ssdbuilder": {
       "Package": "ssdbuilder",
-      "Version": "0.3.5",
+      "Version": "0.4.0",
       "Source": "GitHub",
       "Title": "Build Species Sensitivity Distributions from ECOTOX data",
       "Authors@R": "person(\"Valerio\", \"Gherardi\", email = \"vgherard840@gmail.com\",  role = c(\"aut\", \"cre\"), comment = c(ORCID = \"0000-0002-8215-3013\"))",
@@ -2085,8 +2085,8 @@
       "RemoteHost": "api.github.com",
       "RemoteRepo": "ssdbuilder",
       "RemoteUsername": "cosmix-predictive-modeling",
-      "RemoteRef": "v0.3.5",
-      "RemoteSha": "d0a285828f5dfae690e19918c079955db6340fb8",
+      "RemoteRef": "v0.4.0",
+      "RemoteSha": "dc6b3acb7f418aa71bd8c1e3bebbf7860f8966ee",
       "NeedsCompilation": "no",
       "Author": "Valerio Gherardi [aut, cre] (ORCID: <https://orcid.org/0000-0002-8215-3013>)",
       "Maintainer": "Valerio Gherardi <vgherard840@gmail.com>"
