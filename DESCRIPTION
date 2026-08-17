@@ -1,6 +1,6 @@
 Package: cosmix.data
 Title: Datasets for the COSMIX analysis
-Version: 0.2.2.9000
+Version: 0.3.0
 Authors@R: 
     person("Valerio", "Gherardi",
            email = "vgherard840@gmail.com", 
