@@ -1,6 +1,6 @@
 # Changelog
 
-## cosmix.data (development version)
+## cosmix.data 0.4.0
 
 - Column renames:
   - `dt50` becomes `pesticide_dt50`
