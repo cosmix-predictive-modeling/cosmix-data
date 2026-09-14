@@ -1,5 +1,6 @@
 renv::load("data-raw/")
 library(dplyr)
+source("data-raw/categorical_maps.R")
 
 ################################################################################
 # Extract ######################################################################
@@ -132,8 +133,11 @@ cosmix_cases <- cosmix_predictors |>
       effect_class_raw %in% c("-2", "2") ~ "1",
       effect_class_raw %in% c("-5", "-4", "-3", "3", "4", "5") ~ "2",
       TRUE ~ NA_character_
-    )
+    ),
+    endpoint_group = endpoint_group_map[endpoint],
+    pesticide_tmoa_group = tmoa_group_map[pesticide_tmoa] 
   )
+
 
 
 ################################################################################

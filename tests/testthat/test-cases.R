@@ -35,5 +35,13 @@ test_that("Pesticide properties are consistent across the dataset", {
 })
 
 test_that("Dataset has valid effect classes", {
-  expect_true(all(cosmix_cases$effect_class %in% c(0, 1, 2, NA)))
+  expect_true(all(cosmix_cases$effect_class %in% c(0, 1, 2)))
+})
+
+test_that("`endpoint_group` is not NA", {
+  expect_all_false( is.na(cosmix_cases$endpoint_group) )
+})
+
+test_that("`tmoa_group` is not NA", {
+  expect_all_false( is.na(cosmix_cases$pesticide_tmoa_group) )
 })
