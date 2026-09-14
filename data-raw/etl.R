@@ -29,24 +29,24 @@ cosmix_predictors <- predictors_raw |>
     pesticide_type = tolower(Pesticide_type) |> as.character(),
     pesticide_tmoa = `Mode of action` |> as.character(),
     pesticide_molecule_group = `Molecule group` |> as.character(),
-    dt50 = coalesce(`DT50w (d) EXP`, `DT50w (d) FOOTPRINT`) |> as.numeric(),
-    henry = `Henry law coefficient 25 degrees C (Pa/m3/mol)` |> as.numeric(),
-    koc = `Koc (L/Kg)` |> as.numeric(),
-    log_kow = `log Kow` |> as.numeric(),
+    pesticide_henry = `Henry law coefficient 25 degrees C (Pa/m3/mol)` |> as.numeric(),
+    pesticide_koc = `Koc (L/Kg)` |> as.numeric(),
+    pesticide_log_kow = `log Kow` |> as.numeric(),
     
+    dt50 = coalesce(`DT50w (d) EXP`, `DT50w (d) FOOTPRINT`) |> as.numeric(),
     hydrology = Hydrology |> as.character(),
     exposure_type = `Exposure type` |> as.character(),
     indoor_outdoor = `Indoor/Outdoor` |> as.character(),
     climate = Climate |> as.character(),
     temperature = Temperature |> as.numeric(),
-    sediment_type = `Sediment (Y/N)` |> as.logical(),
+    sediment = `Sediment (Y/N)` |> as.logical(),
     nutrient_add = `Nutrients (Y/N)` |> as.logical(),
     has_macrophytes = `Macrophytes (Y/N)` |> as.logical(),
     volume_L = suppressWarnings( as.numeric(`Volume (L)`) ),
     cosm_type = `Cosm type` |> as.character(),
     duration_day = `Experiment Duration (d)` |> as.numeric(),
     duration_perpest = `Exposure Duration PERPEST (d)` |> as.numeric(),
-    applications = `Num. Applic.` |> as.integer(),
+    n_applications = `Num. Applic.` |> as.integer(),
      
     hc50_perpest = `HC50 (µg/L) PERPEST` |> as.numeric(),
     concentration_ug_L = `Conc. (µg/L)` |> as.numeric(),
@@ -116,7 +116,7 @@ cosmix_references <- db_raw |>
 
 
 
-cosmix_cases <- cosmix_predictors |> 
+cosmix_cases <- cosmix_predictors |>
   inner_join(cosmix_effects, by = "case_id") |>
   inner_join(cosmix_references, by = "case_id") |>
   tidyr::pivot_longer(
@@ -135,10 +135,9 @@ cosmix_cases <- cosmix_predictors |>
       TRUE ~ NA_character_
     ),
     endpoint_group = endpoint_group_map[endpoint],
-    pesticide_tmoa_group = tmoa_group_map[pesticide_tmoa] 
-  )
-
-
+    pesticide_tmoa_group = tmoa_group_map[pesticide_tmoa]
+  ) |>
+  (\(x) x[, sort(colnames(x))])()
 
 ################################################################################
 # Load #########################################################################

@@ -1,5 +1,15 @@
 # cosmix.data (development version)
 
+* Column renames: 
+    * `dt50` becomes `pesticide_dt50`
+    * `henry` becomes `pesticide_henry`
+    * `koc` becomes `pesticide_koc`
+    * `log_kow` becomes `pesticide_log_kow`
+    * `sediment_type` becomes `sediment`
+    * `applications` becomes `n_applications`
+
+* Dataset columns are now alphabetically sorted. 
+
 # cosmix.data 0.3.1
 
 * Update data with revised dataset version `"New PERPEST database 16072026_EN_AR_rev"`.
