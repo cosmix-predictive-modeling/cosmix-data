@@ -4,6 +4,7 @@
 
 - Update data with revised dataset version
   `"New PERPEST database 16072026_EN_AR_rev"`.
+- Added new columns `pesticide_tmoa_group` and `endpoint_group`.
 
 ## cosmix.data 0.3.0
 
