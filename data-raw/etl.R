@@ -5,7 +5,7 @@ library(dplyr)
 # Extract ######################################################################
 ################################################################################
 
-filename <- "New PERPEST database 16072026_EN_AR.xlsx"
+filename <- "New PERPEST database 16072026_EN_AR_rev.xlsx"
 path     <- file.path("data-raw/raw", filename)
 
 predictors_raw <- readxl::read_xlsx(path, sheet = "Predictors")
@@ -20,19 +20,7 @@ db_raw         <- readxl::read_xlsx(path, sheet = "Database")
 
 # -------------------------------------------------------- Transform: predictors
 cosmix_predictors <- predictors_raw |>
-  
-  # Fix a few misspellings in dataset
-  mutate(
-    Pesticide = case_when(
-      Pesticide == "Diﬂubenzuron" ~ "Diflubenzuron", 
-      TRUE ~ Pesticide
-      ),
-    Pesticide_type = case_when(
-      Pesticide == "Atrazine" & Pesticide_type == "Insecticide" ~ "Herbicide", 
-      TRUE ~ Pesticide_type
-      )
-    ) |>
-  
+
   transmute(
     case_id = `Case No.` |> as.character(),
     pesticide = tolower(Pesticide) |> as.character(),
