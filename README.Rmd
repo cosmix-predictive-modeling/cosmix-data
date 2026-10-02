@@ -19,17 +19,14 @@ knitr::opts_chunk$set(
 [![R-CMD-check](https://github.com/cosmix-predictive-modeling/cosmix-data/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/cosmix-predictive-modeling/cosmix-data/actions/workflows/R-CMD-check.yaml)
 <!-- badges: end -->
 
-The goal of `cosmix.data` is to provide curated ecotoxicological datasets
+The goal of `cosmix.data` is to provide a curated ecotoxicological dataset
 derived from the PERPEST database, intended for predictive modelling and
 ecological risk assessment applications.
 
 The package includes:
 
-- `cosmix_cases`: case-level ecotoxicological observations
-- `cosmix_pesticides`: pesticide metadata and physicochemical properties
-- `cosmix_references`: bibliographic references
-- `cosmix_dataset`: a modelling-ready dataset joining cases with pesticide
-  properties
+- `cosmix_cases`: case-level ecotoxicological observations, with one row per
+  case-endpoint combination and a recoded effect class
 
 ## Installation
 
@@ -48,30 +45,29 @@ Load the package:
 library(cosmix.data)
 ```
 
-The main dataset provided by the package is `cosmix_dataset`, a clean
-modelling-ready dataset where each row corresponds to a case. A case is
-defined by the combination of pesticide, test conditions, endpoint, and
-effect type.
+The dataset provided by the package is `cosmix_cases`, where each row
+corresponds to a case. A case is defined by the combination of pesticide, test
+conditions, endpoint, and effect type.
 
 Inspect the structure of the dataset:
 
 ```{r}
-dplyr::glimpse(cosmix_dataset)
+dplyr::glimpse(cosmix_cases)
 ```
 
 Display the first rows:
 
 ```{r}
-head(cosmix_dataset)
+head(cosmix_cases)
 ```
 
 Summarize the response variable:
 
 ```{r}
-table(cosmix_dataset$y_effect_class)
+table(cosmix_cases$effect_class)
 ```
 
-The response variable `y_effect_class` is encoded as:
+The response variable `effect_class` is encoded as:
 
 - `0`: no effect
 - `1`: slight effects
