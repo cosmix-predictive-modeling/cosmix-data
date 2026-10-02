@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">cosmix.data</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.0.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -65,19 +65,22 @@ effect class.</p>
 <dt>pesticide_tmoa</dt>
 <dd><p>Pesticide toxic mode of action.</p></dd>
 
+<dt>pesticide_tmoa_group</dt>
+<dd><p>Pesticide toxic mode of action, grouped into broader toxicological categories.</p></dd>
+
 <dt>pesticide_molecule_group</dt>
 <dd><p>Pesticide molecule group.</p></dd>
 
-<dt>dt5</dt>
-<dd><p>Water degradation half-life, using experimental values when available and FOOTPRINT values otherwise.</p></dd>
+<dt>dt50</dt>
+<dd><p>Water degradation half-life, in days, using experimental values when available and FOOTPRINT values otherwise.</p></dd>
 
-<dt>henry</dt>
+<dt>pesticide_henry</dt>
 <dd><p>Henry's law coefficient at 25 degrees C, in Pa m3 mol-1.</p></dd>
 
-<dt>koc</dt>
+<dt>pesticide_koc</dt>
 <dd><p>Organic carbon-water partition coefficient, in L kg-1.</p></dd>
 
-<dt>log_kow</dt>
+<dt>pesticide_log_kow</dt>
 <dd><p>Octanol-water partition coefficient, expressed as log Kow.</p></dd>
 
 <dt>hydrology</dt>
@@ -95,7 +98,7 @@ effect class.</p>
 <dt>temperature</dt>
 <dd><p>Temperature.</p></dd>
 
-<dt>sediment_type</dt>
+<dt>sediment</dt>
 <dd><p>Whether sediment was present.</p></dd>
 
 <dt>nutrient_add</dt>
@@ -119,14 +122,14 @@ effect class.</p>
 <dt>hc50_perpest</dt>
 <dd><p>PERPEST HC50 value, in micrograms per litre.</p></dd>
 
-<dt>applications</dt>
+<dt>n_applications</dt>
 <dd><p>Number of pesticide applications.</p></dd>
 
 <dt>concentration_ug_L</dt>
 <dd><p>Pesticide concentration, in micrograms per litre.</p></dd>
 
 <dt>effect_type</dt>
-<dd><p>Type of effect, converted to lower case.</p></dd>
+<dd><p>Type of effect: <code>direct</code> or <code>indirect</code>.</p></dd>
 
 <dt>reference_id</dt>
 <dd><p>Reference identifier.</p></dd>
@@ -134,8 +137,26 @@ effect class.</p>
 <dt>endpoint</dt>
 <dd><p>Ecological endpoint, derived from the original endpoint-specific columns.</p></dd>
 
+<dt>endpoint_group</dt>
+<dd><p>Endpoint grouped into broader taxonomic/functional categories.</p></dd>
+
+<dt>hc50_acute</dt>
+<dd><p>Acute HC50 value, in micrograms per litre.</p></dd>
+
+<dt>hc50_chronic</dt>
+<dd><p>Chronic HC50 value, in micrograms per litre.</p></dd>
+
+<dt>hc50_chronic_ec10_noec</dt>
+<dd><p>Chronic EC10 or NOEC value, in micrograms per litre.</p></dd>
+
+<dt>hc50_chronic_ec50</dt>
+<dd><p>Chronic EC50 value, in micrograms per litre.</p></dd>
+
 <dt>effect_class_raw</dt>
-<dd><p>Original effect class value from the source data.</p></dd>
+<dd><p>Original effect class value from the source data, an
+integer from -5 to 5. The absolute value is the PERPEST effect class (1 to 5,
+see Details); the sign distinguishes the original endpoint-specific source
+columns from which the value was extracted.</p></dd>
 
 <dt>effect_class</dt>
 <dd><p>Recoded effect class: 0 = no effect, 1 = slight effects, 2 = clear effects.</p></dd>
@@ -151,10 +172,23 @@ effect class.</p>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p>Cases originating from the same study may be statistically dependent.
-The dataset treats them as separate observations. The recoding of
-<code>effect_class</code> maps absolute source-effect magnitudes to three classes:
-source values <code>-1</code> and <code>1</code> to <code>0</code>, <code>-2</code> and <code>2</code> to <code>1</code>, and values
-<code>-5</code>, <code>-4</code>, <code>-3</code>, <code>3</code>, <code>4</code>, and <code>5</code> to <code>2</code>.</p>
+The dataset treats them as separate observations.</p>
+<p>The source data classifies the effect demonstrated in each case on an ordinal
+scale from 1 to 5 (the "effects classification" of the PERPEST database):</p>
+<ol><li><p>No effects demonstrated.</p></li>
+<li><p>Confined effect on individual sampling date directly after treatment.</p></li>
+<li><p>Clear short-term effects on a sequence of sampling dates, recovery
+within 8 weeks after last application.</p></li>
+<li><p>Clear effects (abundance reduction, sensible species elimination),
+complete recovery not demonstrated within 8 weeks after last treatment due
+to study duration shortness.</p></li>
+<li><p>Clear long-term effects (sensible species elimination, effects on
+resistant species), recovery, if any, takes place after 8 weeks after last
+treatment.</p></li>
+</ol><p>The recoding of <code>effect_class</code> maps absolute source-effect magnitudes to
+three classes: source values <code>-1</code> and <code>1</code> to <code>0</code>, <code>-2</code> and
+<code>2</code> to <code>1</code>, and values <code>-5</code>, <code>-4</code>, <code>-3</code>, <code>3</code>,
+<code>4</code>, and <code>5</code> to <code>2</code>.</p>
     </div>
 
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

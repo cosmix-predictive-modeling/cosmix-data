@@ -37,24 +37,29 @@ The dataset features the following columns:
 
   Pesticide toxic mode of action.
 
+- pesticide_tmoa_group:
+
+  Pesticide toxic mode of action, grouped into broader toxicological
+  categories.
+
 - pesticide_molecule_group:
 
   Pesticide molecule group.
 
-- dt5:
+- dt50:
 
-  Water degradation half-life, using experimental values when available
-  and FOOTPRINT values otherwise.
+  Water degradation half-life, in days, using experimental values when
+  available and FOOTPRINT values otherwise.
 
-- henry:
+- pesticide_henry:
 
   Henry's law coefficient at 25 degrees C, in Pa m3 mol-1.
 
-- koc:
+- pesticide_koc:
 
   Organic carbon-water partition coefficient, in L kg-1.
 
-- log_kow:
+- pesticide_log_kow:
 
   Octanol-water partition coefficient, expressed as log Kow.
 
@@ -78,7 +83,7 @@ The dataset features the following columns:
 
   Temperature.
 
-- sediment_type:
+- sediment:
 
   Whether sediment was present.
 
@@ -110,7 +115,7 @@ The dataset features the following columns:
 
   PERPEST HC50 value, in micrograms per litre.
 
-- applications:
+- n_applications:
 
   Number of pesticide applications.
 
@@ -120,7 +125,7 @@ The dataset features the following columns:
 
 - effect_type:
 
-  Type of effect, converted to lower case.
+  Type of effect: `direct` or `indirect`.
 
 - reference_id:
 
@@ -131,9 +136,32 @@ The dataset features the following columns:
   Ecological endpoint, derived from the original endpoint-specific
   columns.
 
+- endpoint_group:
+
+  Endpoint grouped into broader taxonomic/functional categories.
+
+- hc50_acute:
+
+  Acute HC50 value, in micrograms per litre.
+
+- hc50_chronic:
+
+  Chronic HC50 value, in micrograms per litre.
+
+- hc50_chronic_ec10_noec:
+
+  Chronic EC10 or NOEC value, in micrograms per litre.
+
+- hc50_chronic_ec50:
+
+  Chronic EC50 value, in micrograms per litre.
+
 - effect_class_raw:
 
-  Original effect class value from the source data.
+  Original effect class value from the source data, an integer from -5
+  to 5. The absolute value is the PERPEST effect class (1 to 5, see
+  Details); the sign distinguishes the original endpoint-specific source
+  columns from which the value was extracted.
 
 - effect_class:
 
@@ -147,7 +175,28 @@ PERPEST database, June 2026 version.
 ## Details
 
 Cases originating from the same study may be statistically dependent.
-The dataset treats them as separate observations. The recoding of
-`effect_class` maps absolute source-effect magnitudes to three classes:
-source values `-1` and `1` to `0`, `-2` and `2` to `1`, and values `-5`,
-`-4`, `-3`, `3`, `4`, and `5` to `2`.
+The dataset treats them as separate observations.
+
+The source data classifies the effect demonstrated in each case on an
+ordinal scale from 1 to 5 (the "effects classification" of the PERPEST
+database):
+
+1.  No effects demonstrated.
+
+2.  Confined effect on individual sampling date directly after
+    treatment.
+
+3.  Clear short-term effects on a sequence of sampling dates, recovery
+    within 8 weeks after last application.
+
+4.  Clear effects (abundance reduction, sensible species elimination),
+    complete recovery not demonstrated within 8 weeks after last
+    treatment due to study duration shortness.
+
+5.  Clear long-term effects (sensible species elimination, effects on
+    resistant species), recovery, if any, takes place after 8 weeks
+    after last treatment.
+
+The recoding of `effect_class` maps absolute source-effect magnitudes to
+three classes: source values `-1` and `1` to `0`, `-2` and `2` to `1`,
+and values `-5`, `-4`, `-3`, `3`, `4`, and `5` to `2`.

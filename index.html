@@ -22,7 +22,7 @@
 
     <a class="navbar-brand me-2" href="index.html">cosmix.data</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.0.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -50,17 +50,11 @@
 </h1></div>
 <!-- badges: start -->
 
-<p>The goal of <code>cosmix.data</code> is to provide curated ecotoxicological datasets derived from the PERPEST database, intended for predictive modelling and ecological risk assessment applications.</p>
+<p>The goal of <code>cosmix.data</code> is to provide a curated ecotoxicological dataset derived from the PERPEST database, intended for predictive modelling and ecological risk assessment applications.</p>
 <p>The package includes:</p>
 <ul>
 <li>
-<code>cosmix_cases</code>: case-level ecotoxicological observations</li>
-<li>
-<code>cosmix_pesticides</code>: pesticide metadata and physicochemical properties</li>
-<li>
-<code>cosmix_references</code>: bibliographic references</li>
-<li>
-<code>cosmix_dataset</code>: a modelling-ready dataset joining cases with pesticide properties</li>
+<code>cosmix_cases</code>: case-level ecotoxicological observations, with one row per case-endpoint combination and a recoded effect class</li>
 </ul>
 <div class="section level2">
 <h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
@@ -76,49 +70,69 @@
 <p>Load the package:</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va">cosmix.data</span><span class="op">)</span></span></code></pre></div>
-<p>The main dataset provided by the package is <code>cosmix_dataset</code>, a clean modelling-ready dataset where each row corresponds to a case. A case is defined by the combination of pesticide, test conditions, endpoint, and effect type.</p>
+<p>The dataset provided by the package is <code>cosmix_cases</code>, where each row corresponds to a case. A case is defined by the combination of pesticide, test conditions, endpoint, and effect type.</p>
 <p>Inspect the structure of the dataset:</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://pillar.r-lib.org/reference/glimpse.html" class="external-link">glimpse</a></span><span class="op">(</span><span class="va">cosmix_dataset</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Rows: 7,672</span></span>
-<span><span class="co">#&gt; Columns: 15</span></span>
-<span><span class="co">#&gt; $ y_effect_class       &lt;dbl&gt; 2, 2, 2, 0, 0, 0, 0, 0, 1, 2, 2, 2, 0, 0, 0, 0, 0…</span></span>
-<span><span class="co">#&gt; $ x_effect_type        &lt;chr&gt; "direct", "direct", "direct", "direct", "direct",…</span></span>
-<span><span class="co">#&gt; $ x_pesticide          &lt;chr&gt; "atrazine", "atrazine", "atrazine", "atrazine", "…</span></span>
-<span><span class="co">#&gt; $ x_pesticide_type     &lt;chr&gt; "herbicide", "herbicide", "herbicide", "herbicide…</span></span>
-<span><span class="co">#&gt; $ x_tmoa               &lt;chr&gt; "photosynthesis inhibitor", "photosynthesis inhib…</span></span>
-<span><span class="co">#&gt; $ x_molecule_group     &lt;chr&gt; "triazin(on)e", "triazin(on)e", "triazin(on)e", "…</span></span>
-<span><span class="co">#&gt; $ x_dt50               &lt;dbl&gt; 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 8…</span></span>
-<span><span class="co">#&gt; $ x_hc50               &lt;dbl&gt; 137.0, 137.0, 137.0, 137.0, 137.0, 137.0, 137.0, …</span></span>
-<span><span class="co">#&gt; $ x_henry              &lt;dbl&gt; 6.07350e-04, 6.07350e-04, 6.07350e-04, 6.07350e-0…</span></span>
-<span><span class="co">#&gt; $ x_koc                &lt;dbl&gt; 126.3767, 126.3767, 126.3767, 126.3767, 126.3767,…</span></span>
-<span><span class="co">#&gt; $ x_concentration_ug_L &lt;dbl&gt; 5e-01, 5e+00, 5e+01, 1e+02, 5e+02, 5e+03, 5e-01, …</span></span>
-<span><span class="co">#&gt; $ x_hydrology          &lt;chr&gt; "stagnant/recirculating", "stagnant/recirculating…</span></span>
-<span><span class="co">#&gt; $ x_exposition_type    &lt;chr&gt; "single/pulse", "single/pulse", "single/pulse", "…</span></span>
-<span><span class="co">#&gt; $ x_temperature        &lt;dbl&gt; 21.6, 21.6, 21.6, 21.6, 21.6, 21.6, 21.6, 21.6, 2…</span></span>
-<span><span class="co">#&gt; $ x_endpoint           &lt;chr&gt; "community_metabolism", "community_metabolism", "…</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://pillar.r-lib.org/reference/glimpse.html" class="external-link">glimpse</a></span><span class="op">(</span><span class="va">cosmix_cases</span><span class="op">)</span></span>
+<span><span class="co">#&gt; Rows: 8,283</span></span>
+<span><span class="co">#&gt; Columns: 36</span></span>
+<span><span class="co">#&gt; $ case_id                  &lt;chr&gt; "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "21", "22", "22", "23", "23", "24", "24", "25", "25", "26", "26", "27", "27"…</span></span>
+<span><span class="co">#&gt; $ climate                  &lt;chr&gt; "Temperate", "Temperate", "Temperate", "Temperate", "Temperate", "Temperate", "Temperate", "Temperate", "Temperate", "Temperate", "Temperate", "Temperate", "Temperate", "Temperate", "Temperate"…</span></span>
+<span><span class="co">#&gt; $ concentration_ug_L       &lt;dbl&gt; 0.5, 5.0, 50.0, 100.0, 500.0, 5000.0, 0.5, 5.0, 50.0, 100.0, 500.0, 5000.0, 0.5, 5.0, 50.0, 100.0, 0.5, 5.0, 50.0, 100.0, 300.0, 300.0, 1000.0, 1000.0, 3000.0, 3000.0, 10000.0, 10000.0, 30000.0…</span></span>
+<span><span class="co">#&gt; $ cosm_type                &lt;chr&gt; "Microcosm", "Microcosm", "Microcosm", "Microcosm", "Microcosm", "Microcosm", "Microcosm", "Microcosm", "Microcosm", "Microcosm", "Microcosm", "Microcosm", "Microcosm", "Microcosm", "Microcosm"…</span></span>
+<span><span class="co">#&gt; $ dt50                     &lt;dbl&gt; 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, …</span></span>
+<span><span class="co">#&gt; $ duration_day             &lt;dbl&gt; 7, 7, 12, 7, 12, 12, 7, 7, 12, 7, 12, 12, 70, 70, 70, 70, 70, 70, 70, 70, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21,…</span></span>
+<span><span class="co">#&gt; $ duration_perpest         &lt;dbl&gt; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 50, 50, 50, 50, 50, 50, 50, 50, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 25, 2…</span></span>
+<span><span class="co">#&gt; $ effect_class             &lt;chr&gt; "0", "0", "0", "0", "0", "0", "0", "0", "1", "2", "2", "2", "0", "0", "0", "0", "0", "0", "2", "2", "0", "0", "0", "1", "0", "2", "0", "2", "0", "2", "0", "0", "0", "0", "2", "0", "2", "0", "2"…</span></span>
+<span><span class="co">#&gt; $ effect_class_raw         &lt;chr&gt; "1", "1", "1", "1", "1", "1", "-1", "-1", "-2", "-4", "-4", "-4", "1", "1", "1", "1", "-1", "-1", "-3", "-3", "1", "1", "1", "2", "1", "4", "1", "4", "1", "4", "-1", "-1", "-1", "-1", "-4", "-1…</span></span>
+<span><span class="co">#&gt; $ effect_type              &lt;chr&gt; "direct", "direct", "direct", "direct", "direct", "direct", "indirect", "indirect", "indirect", "indirect", "indirect", "indirect", "direct", "direct", "direct", "direct", "indirect", "indirect…</span></span>
+<span><span class="co">#&gt; $ endpoint                 &lt;chr&gt; "community_metabolism", "community_metabolism", "community_metabolism", "community_metabolism", "community_metabolism", "community_metabolism", "community_metabolism", "community_metabolism", "…</span></span>
+<span><span class="co">#&gt; $ endpoint_group           &lt;chr&gt; "Metabolism", "Metabolism", "Metabolism", "Metabolism", "Metabolism", "Metabolism", "Metabolism", "Metabolism", "Metabolism", "Metabolism", "Metabolism", "Metabolism", "Metabolism", "Metabolism…</span></span>
+<span><span class="co">#&gt; $ exposure_type            &lt;chr&gt; "single/pulse", "single/pulse", "single/pulse", "single/pulse", "single/pulse", "single/pulse", "single/pulse", "single/pulse", "single/pulse", "single/pulse", "single/pulse", "single/pulse", "…</span></span>
+<span><span class="co">#&gt; $ has_macrophytes          &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALS…</span></span>
+<span><span class="co">#&gt; $ hc50_acute               &lt;dbl&gt; NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, N…</span></span>
+<span><span class="co">#&gt; $ hc50_chronic             &lt;dbl&gt; NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, N…</span></span>
+<span><span class="co">#&gt; $ hc50_chronic_ec10_noec   &lt;dbl&gt; 44.04822, 44.04822, 44.04822, 44.04822, 44.04822, 44.04822, 44.04822, 44.04822, 44.04822, 44.04822, 44.04822, 44.04822, 44.04822, 44.04822, 44.04822, 44.04822, 44.04822, 44.04822, 44.04822, 44.…</span></span>
+<span><span class="co">#&gt; $ hc50_chronic_ec50        &lt;dbl&gt; 181.78232, 181.78232, 181.78232, 181.78232, 181.78232, 181.78232, 181.78232, 181.78232, 181.78232, 181.78232, 181.78232, 181.78232, 181.78232, 181.78232, 181.78232, 181.78232, 181.78232, 181.78…</span></span>
+<span><span class="co">#&gt; $ hc50_perpest             &lt;dbl&gt; 137.0, 137.0, 137.0, 137.0, 137.0, 137.0, 137.0, 137.0, 137.0, 137.0, 137.0, 137.0, 137.0, 137.0, 137.0, 137.0, 137.0, 137.0, 137.0, 137.0, 43.9, 43.9, 43.9, 43.9, 43.9, 43.9, 43.9, 43.9, 43.9,…</span></span>
+<span><span class="co">#&gt; $ hydrology                &lt;chr&gt; "Stagnant/Recirculating", "Stagnant/Recirculating", "Stagnant/Recirculating", "Stagnant/Recirculating", "Stagnant/Recirculating", "Stagnant/Recirculating", "Stagnant/Recirculating", "Stagnant/R…</span></span>
+<span><span class="co">#&gt; $ indoor_outdoor           &lt;chr&gt; "Indoor", "Indoor", "Indoor", "Indoor", "Indoor", "Indoor", "Indoor", "Indoor", "Indoor", "Indoor", "Indoor", "Indoor", "Indoor", "Indoor", "Indoor", "Indoor", "Indoor", "Indoor", "Indoor", "In…</span></span>
+<span><span class="co">#&gt; $ n_applications           &lt;int&gt; 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 3, 3, 3, 3, 3, 3, 3, 3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 3, 3, 3, 3, 3…</span></span>
+<span><span class="co">#&gt; $ nutrient_add             &lt;lgl&gt; TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FAL…</span></span>
+<span><span class="co">#&gt; $ pesticide                &lt;chr&gt; "atrazine", "atrazine", "atrazine", "atrazine", "atrazine", "atrazine", "atrazine", "atrazine", "atrazine", "atrazine", "atrazine", "atrazine", "atrazine", "atrazine", "atrazine", "atrazine", "…</span></span>
+<span><span class="co">#&gt; $ pesticide_cas            &lt;chr&gt; "1912249", "1912249", "1912249", "1912249", "1912249", "1912249", "1912249", "1912249", "1912249", "1912249", "1912249", "1912249", "1912249", "1912249", "1912249", "1912249", "1912249", "19122…</span></span>
+<span><span class="co">#&gt; $ pesticide_henry          &lt;dbl&gt; 6.07350e-04, 6.07350e-04, 6.07350e-04, 6.07350e-04, 6.07350e-04, 6.07350e-04, 6.07350e-04, 6.07350e-04, 6.07350e-04, 6.07350e-04, 6.07350e-04, 6.07350e-04, 6.07350e-04, 6.07350e-04, 6.07350e-04…</span></span>
+<span><span class="co">#&gt; $ pesticide_koc            &lt;dbl&gt; 126.3767, 126.3767, 126.3767, 126.3767, 126.3767, 126.3767, 126.3767, 126.3767, 126.3767, 126.3767, 126.3767, 126.3767, 126.3767, 126.3767, 126.3767, 126.3767, 126.3767, 126.3767, 126.3767, 126…</span></span>
+<span><span class="co">#&gt; $ pesticide_log_kow        &lt;dbl&gt; 2.7, 2.7, 2.7, 2.7, 2.7, 2.7, 2.7, 2.7, 2.7, 2.7, 2.7, 2.7, 2.7, 2.7, 2.7, 2.7, 2.7, 2.7, 2.7, 2.7, -4.6, -4.6, -4.6, -4.6, -4.6, -4.6, -4.6, -4.6, -4.6, -4.6, -4.6, -4.6, -4.6, -4.6, -4.6, -4.…</span></span>
+<span><span class="co">#&gt; $ pesticide_molecule_group &lt;chr&gt; "Triazin(on)e", "Triazin(on)e", "Triazin(on)e", "Triazin(on)e", "Triazin(on)e", "Triazin(on)e", "Triazin(on)e", "Triazin(on)e", "Triazin(on)e", "Triazin(on)e", "Triazin(on)e", "Triazin(on)e", "…</span></span>
+<span><span class="co">#&gt; $ pesticide_tmoa           &lt;chr&gt; "Photosynthesis inhibitor", "Photosynthesis inhibitor", "Photosynthesis inhibitor", "Photosynthesis inhibitor", "Photosynthesis inhibitor", "Photosynthesis inhibitor", "Photosynthesis inhibitor…</span></span>
+<span><span class="co">#&gt; $ pesticide_tmoa_group     &lt;chr&gt; "Photosynthetic disruption", "Photosynthetic disruption", "Photosynthetic disruption", "Photosynthetic disruption", "Photosynthetic disruption", "Photosynthetic disruption", "Photosynthetic dis…</span></span>
+<span><span class="co">#&gt; $ pesticide_type           &lt;chr&gt; "herbicide", "herbicide", "herbicide", "herbicide", "herbicide", "herbicide", "herbicide", "herbicide", "herbicide", "herbicide", "herbicide", "herbicide", "herbicide", "herbicide", "herbicide"…</span></span>
+<span><span class="co">#&gt; $ reference_id             &lt;chr&gt; "1", "1", "1", "1", "1", "1", "1", "1", "1", "1", "1", "1", "1", "1", "1", "1", "1", "1", "1", "1", "2", "2", "2", "2", "2", "2", "2", "2", "2", "2", "2", "2", "2", "2", "2", "2", "2", "2", "2"…</span></span>
+<span><span class="co">#&gt; $ sediment                 &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE…</span></span>
+<span><span class="co">#&gt; $ temperature              &lt;dbl&gt; 21.6, 21.6, 21.6, 21.6, 21.6, 21.6, 21.6, 21.6, 21.6, 21.6, 21.6, 21.6, 21.6, 21.6, 21.6, 21.6, 21.6, 21.6, 21.6, 21.6, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, N…</span></span>
+<span><span class="co">#&gt; $ volume_L                 &lt;dbl&gt; 6e-01, 6e-01, 6e-01, 6e-01, 6e-01, 6e-01, 6e-01, 6e-01, 6e-01, 6e-01, 6e-01, 6e-01, 7e+00, 7e+00, 7e+00, 7e+00, 7e+00, 7e+00, 7e+00, 7e+00, 7e+00, 7e+00, 7e+00, 7e+00, 7e+00, 7e+00, 7e+00, 7e+0…</span></span></code></pre></div>
 <p>Display the first rows:</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">cosmix_dataset</span><span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 6 × 15</span></span>
-<span><span class="co">#&gt;   y_effect_class x_effect_type x_pesticide x_pesticide_type x_tmoa              </span></span>
-<span><span class="co">#&gt;            &lt;dbl&gt; &lt;chr&gt;         &lt;chr&gt;       &lt;chr&gt;            &lt;chr&gt;               </span></span>
-<span><span class="co">#&gt; 1              2 direct        atrazine    herbicide        photosynthesis inhi…</span></span>
-<span><span class="co">#&gt; 2              2 direct        atrazine    herbicide        photosynthesis inhi…</span></span>
-<span><span class="co">#&gt; 3              2 direct        atrazine    herbicide        photosynthesis inhi…</span></span>
-<span><span class="co">#&gt; 4              0 direct        atrazine    herbicide        photosynthesis inhi…</span></span>
-<span><span class="co">#&gt; 5              0 direct        atrazine    herbicide        photosynthesis inhi…</span></span>
-<span><span class="co">#&gt; 6              0 direct        atrazine    herbicide        photosynthesis inhi…</span></span>
-<span><span class="co">#&gt; # ℹ 10 more variables: x_molecule_group &lt;chr&gt;, x_dt50 &lt;dbl&gt;, x_hc50 &lt;dbl&gt;,</span></span>
-<span><span class="co">#&gt; #   x_henry &lt;dbl&gt;, x_koc &lt;dbl&gt;, x_concentration_ug_L &lt;dbl&gt;, x_hydrology &lt;chr&gt;,</span></span>
-<span><span class="co">#&gt; #   x_exposition_type &lt;chr&gt;, x_temperature &lt;dbl&gt;, x_endpoint &lt;chr&gt;</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">cosmix_cases</span><span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 6 × 36</span></span>
+<span><span class="co">#&gt;   case_id climate   concentration_ug_L cosm_type  dt50 duration_day duration_perpest effect_class effect_class_raw effect_type endpoint  endpoint_group exposure_type has_macrophytes hc50_acute hc50_chronic hc50_chronic_ec10_noec</span></span>
+<span><span class="co">#&gt;   &lt;chr&gt;   &lt;chr&gt;                  &lt;dbl&gt; &lt;chr&gt;     &lt;dbl&gt;        &lt;dbl&gt;            &lt;dbl&gt; &lt;chr&gt;        &lt;chr&gt;            &lt;chr&gt;       &lt;chr&gt;     &lt;chr&gt;          &lt;chr&gt;         &lt;lgl&gt;                &lt;dbl&gt;        &lt;dbl&gt;                  &lt;dbl&gt;</span></span>
+<span><span class="co">#&gt; 1 1       Temperate                0.5 Microcosm    81            7                0 0            1                direct      communit… Metabolism     single/pulse  FALSE                   NA           NA                   44.0</span></span>
+<span><span class="co">#&gt; 2 2       Temperate                5   Microcosm    81            7                0 0            1                direct      communit… Metabolism     single/pulse  FALSE                   NA           NA                   44.0</span></span>
+<span><span class="co">#&gt; 3 3       Temperate               50   Microcosm    81           12                0 0            1                direct      communit… Metabolism     single/pulse  FALSE                   NA           NA                   44.0</span></span>
+<span><span class="co">#&gt; 4 4       Temperate              100   Microcosm    81            7                0 0            1                direct      communit… Metabolism     single/pulse  FALSE                   NA           NA                   44.0</span></span>
+<span><span class="co">#&gt; 5 5       Temperate              500   Microcosm    81           12                0 0            1                direct      communit… Metabolism     single/pulse  FALSE                   NA           NA                   44.0</span></span>
+<span><span class="co">#&gt; 6 6       Temperate             5000   Microcosm    81           12                0 0            1                direct      communit… Metabolism     single/pulse  FALSE                   NA           NA                   44.0</span></span>
+<span><span class="co">#&gt; # ℹ 19 more variables: hc50_chronic_ec50 &lt;dbl&gt;, hc50_perpest &lt;dbl&gt;, hydrology &lt;chr&gt;, indoor_outdoor &lt;chr&gt;, n_applications &lt;int&gt;, nutrient_add &lt;lgl&gt;, pesticide &lt;chr&gt;, pesticide_cas &lt;chr&gt;, pesticide_henry &lt;dbl&gt;,</span></span>
+<span><span class="co">#&gt; #   pesticide_koc &lt;dbl&gt;, pesticide_log_kow &lt;dbl&gt;, pesticide_molecule_group &lt;chr&gt;, pesticide_tmoa &lt;chr&gt;, pesticide_tmoa_group &lt;chr&gt;, pesticide_type &lt;chr&gt;, reference_id &lt;chr&gt;, sediment &lt;lgl&gt;, temperature &lt;dbl&gt;, volume_L &lt;dbl&gt;</span></span></code></pre></div>
 <p>Summarize the response variable:</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/table.html" class="external-link">table</a></span><span class="op">(</span><span class="va">cosmix_dataset</span><span class="op">$</span><span class="va">y_effect_class</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/table.html" class="external-link">table</a></span><span class="op">(</span><span class="va">cosmix_cases</span><span class="op">$</span><span class="va">effect_class</span><span class="op">)</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;    0    1    2 </span></span>
-<span><span class="co">#&gt; 5584  515 1573</span></span></code></pre></div>
-<p>The response variable <code>y_effect_class</code> is encoded as:</p>
+<span><span class="co">#&gt; 6115  538 1630</span></span></code></pre></div>
+<p>The response variable <code>effect_class</code> is encoded as:</p>
 <ul>
 <li>
 <code>0</code>: no effect</li>
