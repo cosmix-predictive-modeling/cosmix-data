@@ -1,11 +1,11 @@
 <urlset xmlns = 'http://www.sitemaps.org/schemas/sitemap/0.9'>
-<url><loc>/404.html</loc></url>
-<url><loc>/LICENSE.html</loc></url>
-<url><loc>/authors.html</loc></url>
-<url><loc>/index.html</loc></url>
-<url><loc>/news/index.html</loc></url>
-<url><loc>/reference/cosmix.data-package.html</loc></url>
-<url><loc>/reference/cosmix_cases.html</loc></url>
-<url><loc>/reference/index.html</loc></url>
+<url><loc>https://cosmix-predictive-modeling.github.io/cosmix-data/404.html</loc></url>
+<url><loc>https://cosmix-predictive-modeling.github.io/cosmix-data/LICENSE.html</loc></url>
+<url><loc>https://cosmix-predictive-modeling.github.io/cosmix-data/authors.html</loc></url>
+<url><loc>https://cosmix-predictive-modeling.github.io/cosmix-data/index.html</loc></url>
+<url><loc>https://cosmix-predictive-modeling.github.io/cosmix-data/news/index.html</loc></url>
+<url><loc>https://cosmix-predictive-modeling.github.io/cosmix-data/reference/cosmix.data-package.html</loc></url>
+<url><loc>https://cosmix-predictive-modeling.github.io/cosmix-data/reference/cosmix_cases.html</loc></url>
+<url><loc>https://cosmix-predictive-modeling.github.io/cosmix-data/reference/index.html</loc></url>
 </urlset>
 

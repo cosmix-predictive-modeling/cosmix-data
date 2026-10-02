@@ -116,5 +116,6 @@ The response variable `effect_class` is encoded as:
 
 ## All functions
 
-- [`cosmix_cases`](cosmix_cases.md) : Cases
+- [`cosmix_cases`](https://cosmix-predictive-modeling.github.io/cosmix-data/reference/cosmix_cases.md)
+  : Cases
 

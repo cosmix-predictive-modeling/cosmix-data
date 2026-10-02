@@ -2,4 +2,5 @@
 
 ## All functions
 
-- [`cosmix_cases`](cosmix_cases.md) : Cases
+- [`cosmix_cases`](https://cosmix-predictive-modeling.github.io/cosmix-data/reference/cosmix_cases.md)
+  : Cases
