@@ -44,8 +44,10 @@ The dataset features the following columns:
 \item{endpoint_group}{Endpoint grouped into broader taxonomic/functional categories.}
 \item{hc50_acute}{Acute HC50 value, in micrograms per litre.}
 \item{hc50_chronic}{Chronic HC50 value, in micrograms per litre.}
-\item{hc50_chronic_ec10_noec}{Chronic EC10 or NOEC value, in micrograms per litre.}
-\item{hc50_chronic_ec50}{Chronic EC50 value, in micrograms per litre.}
+\item{mu_log10_mg_L_acute}{Acute SSD median, in log10 base, with micrograms per litre as underlying unit.}
+\item{mu_log10_mg_L_chronic}{Chronic SSD median, in log10 base, with micrograms per litre as underlying unit.}
+\item{sd_log10_acute}{Acute SSD standard deviation, in log10 base.}
+\item{sd_log10_chronic}{Chronic SSD standard deviation, in log10 base.}
 \item{effect_class_raw}{Original effect class value from the source data, an
 integer from -5 to 5. The absolute value is the PERPEST effect class (1 to 5,
 see Details); the sign distinguishes the original endpoint-specific source
