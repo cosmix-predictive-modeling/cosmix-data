@@ -1,3 +1,5 @@
+# cosmix.data (development version)
+
 # cosmix.data 0.5.0
 
 * Updated dataset with Community endpoint split into Oxygen, pH and Nutrients.
