@@ -1,8 +1,8 @@
-# cosmix.data (development version)
+# cosmix.data 0.5.0
 
-* Updated dataset with Community endpoint split into Oxygen, pH and Nutrients
+* Updated dataset with Community endpoint split into Oxygen, pH and Nutrients.
 * SSDs parameters are now computed using the "fungicide" protocol always, irrespective of the actual pesticide type.
-* 
+* SSDs parameters are reported as individual columns in the dataset.
 
 # cosmix.data 0.4.0
 
