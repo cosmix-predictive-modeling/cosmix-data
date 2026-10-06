@@ -1,5 +1,7 @@
 endpoint_group_map <- c(
-  "community_metabolism"          = "Metabolism",
+  "oxygen"                        = "Metabolism",
+  "ph"                            = "Metabolism",
+  "nutrients"                     = "Metabolism",
   "clorophyll_a"                  = "Primary producers",
   "decomposition"                 = "Decomposition",
   "periphyton"                    = "Primary producers",
