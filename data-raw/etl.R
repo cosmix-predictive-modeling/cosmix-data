@@ -6,11 +6,11 @@ source("data-raw/categorical_maps.R")
 # Extract ######################################################################
 ################################################################################
 
-filename <- "New PERPEST database 16072026_EN_AR_rev.xlsx"
+filename <- "New PERPEST database 16072026_EN_AR_rev2.xlsx"
 path     <- file.path("data-raw/raw", filename)
 
 predictors_raw <- readxl::read_xlsx(path, sheet = "Predictors")
-effects_raw    <- readxl::read_xlsx(path, sheet = "Effects")
+effects_raw    <- readxl::read_xlsx(path, sheet = "Effects Metab")
 db_raw         <- readxl::read_xlsx(path, sheet = "Database")
 
 
@@ -53,29 +53,34 @@ cosmix_predictors <- predictors_raw |>
   )
 
 # Compute HC50s through {ssdbuilder}
-compute_hc50 <- function(compound_type) {
+compute_hc50 <- function(compound_type, ssd_compound_type) {
   cosmix_predictors |>
     filter(pesticide_type == compound_type) |>
     with(pesticide_cas) |>
     unique() |>
     gsub(pattern = "-", replacement = "", x = _, fixed = TRUE) |>
-    ssdbuilder::build_ssd(compound_type = compound_type) |>
+    ssdbuilder::build_ssd(compound_type = ssd_compound_type) |>
     transmute(
       pesticide_cas = as.character(compound_cas),
-      hc50 = (10 ^ (mu_log10_mg_L)) * 1e3,
-      ssd_type
+      
+      mu_log10_mg_L,
+      sd_log10,
+      ssd_type,
+
+      hc50 = (10 ^ (mu_log10_mg_L)) * 1e3
     ) |>
     tidyr::pivot_wider(
       id_cols = pesticide_cas,
-      values_from = hc50,
-      names_from = ssd_type,
-      names_prefix = "hc50_"
+      values_from = c(hc50, mu_log10_mg_L, sd_log10),
+      names_from = ssd_type
+      #names_prefix = "hc50_"
       )
 }
 
-hc50_df <- bind_rows(compute_hc50("fungicide"),
-                     compute_hc50("herbicide"),
-                     compute_hc50("insecticide")
+# NB: We purposely use the "fungicide" ssd protocol for all pesticide types!
+hc50_df <- bind_rows(compute_hc50("fungicide", ssd_compound_type = "fungicide"),
+                     compute_hc50("herbicide", ssd_compound_type = "fungicide"),
+                     compute_hc50("insecticide", ssd_compound_type = "fungicide")
                      )
 
 cosmix_predictors <- cosmix_predictors |>
@@ -89,7 +94,9 @@ cosmix_effects <- effects_raw |>
     case_id = `Case No.` |> as.character(),
     effect_type = tolower(Effect) |> as.character(),
     
-    endpoint_community_metabolism = `Community metabolism` |> as.character(),
+    endpoint_oxygen = `Oxygen` |> as.character(),
+    endpoint_ph = `pH` |> as.character(),
+    endpoint_nutrients = `Nutrients` |> as.character(),
     endpoint_clorophyll_a = `Chlorophyll-a` |> as.character(),
     endpoint_decomposition = Decomposition |> as.character(),
     endpoint_periphyton = Periphyton |> as.character(),
