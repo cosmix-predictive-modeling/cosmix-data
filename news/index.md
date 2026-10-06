@@ -1,5 +1,10 @@
 # Changelog
 
+## cosmix.data (development version)
+
+- Fixed missing endpoint group for new “Oxygen”, “pH” and “Nutrients”
+  endpoints.
+
 ## cosmix.data 0.5.0
 
 - Updated dataset with Community endpoint split into Oxygen, pH and
