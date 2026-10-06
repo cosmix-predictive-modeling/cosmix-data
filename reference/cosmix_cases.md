@@ -148,13 +148,23 @@ The dataset features the following columns:
 
   Chronic HC50 value, in micrograms per litre.
 
-- hc50_chronic_ec10_noec:
+- mu_log10_mg_L_acute:
 
-  Chronic EC10 or NOEC value, in micrograms per litre.
+  Acute SSD median, in log10 base, with micrograms per litre as
+  underlying unit.
 
-- hc50_chronic_ec50:
+- mu_log10_mg_L_chronic:
 
-  Chronic EC50 value, in micrograms per litre.
+  Chronic SSD median, in log10 base, with micrograms per litre as
+  underlying unit.
+
+- sd_log10_acute:
+
+  Acute SSD standard deviation, in log10 base.
+
+- sd_log10_chronic:
+
+  Chronic SSD standard deviation, in log10 base.
 
 - effect_class_raw:
 
