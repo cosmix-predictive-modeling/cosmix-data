@@ -9,46 +9,46 @@
 #' The dataset features the following columns:
 #' \describe{
 #'   \item{case_id}{Case identifier from the source database.}
-#'   \item{pesticide}{Pesticide name, in lower case.}
-#'   \item{pesticide_cas}{CAS Registry Number.}
-#'   \item{pesticide_type}{Pesticide type.}
-#'   \item{pesticide_tmoa}{Pesticide toxic mode of action.}
-#'   \item{pesticide_tmoa_group}{Pesticide toxic mode of action, grouped into broader toxicological categories.}
-#'   \item{pesticide_molecule_group}{Pesticide molecule group.}
-#'   \item{dt50}{Water degradation half-life, in days, using experimental values when available and FOOTPRINT values otherwise.}
-#'   \item{pesticide_henry}{Henry's law coefficient at 25 degrees C, in Pa m3 mol-1.}
-#'   \item{pesticide_koc}{Organic carbon-water partition coefficient, in L kg-1.}
-#'   \item{pesticide_log_kow}{Octanol-water partition coefficient, expressed as log Kow.}
-#'   \item{hydrology}{Hydrological regime.}
-#'   \item{exposure_type}{Exposure type.}
-#'   \item{indoor_outdoor}{Whether the experiment was conducted indoors or outdoors.}
 #'   \item{climate}{Climate classification.}
-#'   \item{temperature}{Temperature.}
-#'   \item{sediment}{Whether sediment was present.}
-#'   \item{nutrient_add}{Whether nutrients were added.}
-#'   \item{has_macrophytes}{Whether macrophytes were present.}
-#'   \item{volume_L}{Experimental system volume, in litres.}
+#'   \item{concentration_ug_L}{Pesticide concentration, in micrograms per litre.}
 #'   \item{cosm_type}{Type of cosm experiment.}
+#'   \item{dt50}{Water degradation half-life, in days, using experimental values when available and FOOTPRINT values otherwise.}
 #'   \item{duration_day}{Experiment duration, in days.}
 #'   \item{duration_perpest}{PERPEST exposure duration field or category.}
-#'   \item{hc50_perpest}{PERPEST HC50 value, in micrograms per litre.}
-#'   \item{n_applications}{Number of pesticide applications.}
-#'   \item{concentration_ug_L}{Pesticide concentration, in micrograms per litre.}
-#'   \item{effect_type}{Type of effect: `direct` or `indirect`.}
-#'   \item{reference_id}{Reference identifier.}
-#'   \item{endpoint}{Ecological endpoint, derived from the original endpoint-specific columns.}
-#'   \item{endpoint_group}{Endpoint grouped into broader taxonomic/functional categories.}
-#'   \item{hc50_acute}{Acute HC50 value, in micrograms per litre.}
-#'   \item{hc50_chronic}{Chronic HC50 value, in micrograms per litre.}
-#'   \item{mu_log10_mg_L_acute}{Acute SSD median, in log10 base, with micrograms per litre as underlying unit.}
-#'   \item{mu_log10_mg_L_chronic}{Chronic SSD median, in log10 base, with micrograms per litre as underlying unit.}
-#'   \item{sd_log10_acute}{Acute SSD standard deviation, in log10 base.}
-#'   \item{sd_log10_chronic}{Chronic SSD standard deviation, in log10 base.}
+#'   \item{effect_class}{Recoded effect class: 0 = no effect, 1 = slight effects, 2 = clear effects.}
 #'   \item{effect_class_raw}{Original effect class value from the source data, an
 #'     integer from -5 to 5. The absolute value is the PERPEST effect class (1 to 5,
 #'     see Details); the sign distinguishes the original endpoint-specific source
 #'     columns from which the value was extracted.}
-#'   \item{effect_class}{Recoded effect class: 0 = no effect, 1 = slight effects, 2 = clear effects.}
+#'   \item{effect_type}{Type of effect: `direct` or `indirect`.}
+#'   \item{endpoint}{Ecological endpoint, derived from the original endpoint-specific columns.}
+#'   \item{endpoint_group}{Endpoint grouped into broader taxonomic/functional categories.}
+#'   \item{exposure_type}{Exposure type.}
+#'   \item{hc50_acute}{Acute HC50 value, in micrograms per litre.}
+#'   \item{hc50_chronic}{Chronic HC50 value, in micrograms per litre.}
+#'   \item{hc50_perpest}{PERPEST HC50 value, in micrograms per litre.}
+#'   \item{has_macrophytes}{Whether macrophytes were present.}
+#'   \item{hydrology}{Hydrological regime.}
+#'   \item{indoor_outdoor}{Whether the experiment was conducted indoors or outdoors.}
+#'   \item{mu_log10_mg_L_acute}{Acute SSD median, in log10 base, with micrograms per litre as underlying unit.}
+#'   \item{mu_log10_mg_L_chronic}{Chronic SSD median, in log10 base, with micrograms per litre as underlying unit.}
+#'   \item{n_applications}{Number of pesticide applications.}
+#'   \item{nutrient_add}{Whether nutrients were added.}
+#'   \item{pesticide}{Pesticide name, in lower case.}
+#'   \item{pesticide_cas}{CAS Registry Number.}
+#'   \item{pesticide_henry}{Henry's law coefficient at 25 degrees C, in Pa m3 mol-1.}
+#'   \item{pesticide_koc}{Organic carbon-water partition coefficient, in L kg-1.}
+#'   \item{pesticide_log_kow}{Octanol-water partition coefficient, expressed as log Kow.}
+#'   \item{pesticide_molecule_group}{Pesticide molecule group.}
+#'   \item{pesticide_tmoa}{Pesticide toxic mode of action.}
+#'   \item{pesticide_tmoa_group}{Pesticide toxic mode of action, grouped into broader toxicological categories.}
+#'   \item{pesticide_type}{Pesticide type.}
+#'   \item{reference_id}{Reference identifier.}
+#'   \item{sd_log10_acute}{Acute SSD standard deviation, in log10 base.}
+#'   \item{sd_log10_chronic}{Chronic SSD standard deviation, in log10 base.}
+#'   \item{sediment}{Whether sediment was present.}
+#'   \item{temperature}{Temperature.}
+#'   \item{volume_L}{Experimental system volume, in litres.}
 #' }
 #'
 #' @details Cases originating from the same study may be statistically dependent.
