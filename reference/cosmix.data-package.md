@@ -1,6 +1,9 @@
 # cosmix.data: Datasets for the COSMIX analysis
 
-Datasets for the COSMIX analysis.
+Curated ecotoxicological dataset of micro- and mesocosm experiments,
+compiled for the publication "Predicting pesticide effects on freshwater
+ecosystems using machine learning and micro- and mesocosm data"
+(Gherardi et al.).
 
 ## Author
 

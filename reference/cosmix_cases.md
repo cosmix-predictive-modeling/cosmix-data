@@ -1,6 +1,8 @@
 # Cases
 
-Case-level records extracted from the extended PERPEST database.
+Case-level records of micro- and mesocosm experiments, compiled for the
+publication "Predicting pesticide effects on freshwater ecosystems using
+machine learning and micro- and mesocosm data" (Gherardi et al.).
 
 ## Usage
 
@@ -180,7 +182,9 @@ The dataset features the following columns:
 
 ## Source
 
-PERPEST database, June 2026 version.
+Dataset compiled for the publication "Predicting pesticide effects on
+freshwater ecosystems using machine learning and micro- and mesocosm
+data" (Gherardi et al.).
 
 ## Details
 
@@ -188,8 +192,7 @@ Cases originating from the same study may be statistically dependent.
 The dataset treats them as separate observations.
 
 The source data classifies the effect demonstrated in each case on an
-ordinal scale from 1 to 5 (the "effects classification" of the PERPEST
-database):
+ordinal scale from 1 to 5:
 
 1.  No effects demonstrated.
 
