@@ -21,6 +21,102 @@ The dataset features the following columns:
 
   Case identifier from the source database.
 
+- climate:
+
+  Climate classification.
+
+- concentration_ug_L:
+
+  Pesticide concentration, in micrograms per litre.
+
+- cosm_type:
+
+  Type of cosm experiment.
+
+- dt50:
+
+  Water degradation half-life, in days, using experimental values when
+  available and FOOTPRINT values otherwise.
+
+- duration_day:
+
+  Experiment duration, in days.
+
+- duration_perpest:
+
+  PERPEST exposure duration field or category.
+
+- effect_class:
+
+  Recoded effect class: 0 = no effect, 1 = slight effects, 2 = clear
+  effects.
+
+- effect_class_raw:
+
+  Original effect class value from the source data, an integer from -5
+  to 5. The absolute value is the PERPEST effect class (1 to 5, see
+  Details); the sign distinguishes the original endpoint-specific source
+  columns from which the value was extracted.
+
+- effect_type:
+
+  Type of effect: `direct` or `indirect`.
+
+- endpoint:
+
+  Ecological endpoint, derived from the original endpoint-specific
+  columns.
+
+- endpoint_group:
+
+  Endpoint grouped into broader taxonomic/functional categories.
+
+- exposure_type:
+
+  Exposure type.
+
+- hc50_acute:
+
+  Acute HC50 value, in micrograms per litre.
+
+- hc50_chronic:
+
+  Chronic HC50 value, in micrograms per litre.
+
+- hc50_perpest:
+
+  PERPEST HC50 value, in micrograms per litre.
+
+- has_macrophytes:
+
+  Whether macrophytes were present.
+
+- hydrology:
+
+  Hydrological regime.
+
+- indoor_outdoor:
+
+  Whether the experiment was conducted indoors or outdoors.
+
+- mu_log10_mg_L_acute:
+
+  Acute SSD median, in log10 base, with micrograms per litre as
+  underlying unit.
+
+- mu_log10_mg_L_chronic:
+
+  Chronic SSD median, in log10 base, with micrograms per litre as
+  underlying unit.
+
+- n_applications:
+
+  Number of pesticide applications.
+
+- nutrient_add:
+
+  Whether nutrients were added.
+
 - pesticide:
 
   Pesticide name, in lower case.
@@ -28,28 +124,6 @@ The dataset features the following columns:
 - pesticide_cas:
 
   CAS Registry Number.
-
-- pesticide_type:
-
-  Pesticide type.
-
-- pesticide_tmoa:
-
-  Pesticide toxic mode of action.
-
-- pesticide_tmoa_group:
-
-  Pesticide toxic mode of action, grouped into broader toxicological
-  categories.
-
-- pesticide_molecule_group:
-
-  Pesticide molecule group.
-
-- dt50:
-
-  Water degradation half-life, in days, using experimental values when
-  available and FOOTPRINT values otherwise.
 
 - pesticide_henry:
 
@@ -63,100 +137,26 @@ The dataset features the following columns:
 
   Octanol-water partition coefficient, expressed as log Kow.
 
-- hydrology:
+- pesticide_molecule_group:
 
-  Hydrological regime.
+  Pesticide molecule group.
 
-- exposure_type:
+- pesticide_tmoa:
 
-  Exposure type.
+  Pesticide toxic mode of action.
 
-- indoor_outdoor:
+- pesticide_tmoa_group:
 
-  Whether the experiment was conducted indoors or outdoors.
+  Pesticide toxic mode of action, grouped into broader toxicological
+  categories.
 
-- climate:
+- pesticide_type:
 
-  Climate classification.
-
-- temperature:
-
-  Temperature.
-
-- sediment:
-
-  Whether sediment was present.
-
-- nutrient_add:
-
-  Whether nutrients were added.
-
-- has_macrophytes:
-
-  Whether macrophytes were present.
-
-- volume_L:
-
-  Experimental system volume, in litres.
-
-- cosm_type:
-
-  Type of cosm experiment.
-
-- duration_day:
-
-  Experiment duration, in days.
-
-- duration_perpest:
-
-  PERPEST exposure duration field or category.
-
-- hc50_perpest:
-
-  PERPEST HC50 value, in micrograms per litre.
-
-- n_applications:
-
-  Number of pesticide applications.
-
-- concentration_ug_L:
-
-  Pesticide concentration, in micrograms per litre.
-
-- effect_type:
-
-  Type of effect: `direct` or `indirect`.
+  Pesticide type.
 
 - reference_id:
 
   Reference identifier.
-
-- endpoint:
-
-  Ecological endpoint, derived from the original endpoint-specific
-  columns.
-
-- endpoint_group:
-
-  Endpoint grouped into broader taxonomic/functional categories.
-
-- hc50_acute:
-
-  Acute HC50 value, in micrograms per litre.
-
-- hc50_chronic:
-
-  Chronic HC50 value, in micrograms per litre.
-
-- mu_log10_mg_L_acute:
-
-  Acute SSD median, in log10 base, with micrograms per litre as
-  underlying unit.
-
-- mu_log10_mg_L_chronic:
-
-  Chronic SSD median, in log10 base, with micrograms per litre as
-  underlying unit.
 
 - sd_log10_acute:
 
@@ -166,17 +166,17 @@ The dataset features the following columns:
 
   Chronic SSD standard deviation, in log10 base.
 
-- effect_class_raw:
+- sediment:
 
-  Original effect class value from the source data, an integer from -5
-  to 5. The absolute value is the PERPEST effect class (1 to 5, see
-  Details); the sign distinguishes the original endpoint-specific source
-  columns from which the value was extracted.
+  Whether sediment was present.
 
-- effect_class:
+- temperature:
 
-  Recoded effect class: 0 = no effect, 1 = slight effects, 2 = clear
-  effects.
+  Temperature.
+
+- volume_L:
+
+  Experimental system volume, in litres.
 
 ## Source
 

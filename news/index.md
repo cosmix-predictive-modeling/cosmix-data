@@ -4,6 +4,7 @@
 
 - Fixed missing endpoint group for new “Oxygen”, “pH” and “Nutrients”
   endpoints.
+- Reorder columns in data
 
 ## cosmix.data 0.5.0
 
