@@ -9,7 +9,7 @@ ecological risk assessment applications.
 The package includes:
 
 - `cosmix_cases`: case-level ecotoxicological observations, with one row
-  per case-endpoint combination and a recoded effect class
+  per case-endpoint combination and a labeled effect class
 
 ## Installation
 
