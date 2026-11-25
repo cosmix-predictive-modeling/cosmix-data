@@ -19,9 +19,11 @@ knitr::opts_chunk$set(
 [![R-CMD-check](https://github.com/cosmix-predictive-modeling/cosmix-data/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/cosmix-predictive-modeling/cosmix-data/actions/workflows/R-CMD-check.yaml)
 <!-- badges: end -->
 
-The goal of `cosmix.data` is to provide a curated ecotoxicological dataset
-derived from the PERPEST database, intended for predictive modelling and
-ecological risk assessment applications.
+`cosmix.data` provides a curated ecotoxicological dataset
+of micro- and mesocosm experiments, compiled for the publication
+"Predicting pesticide effects on freshwater ecosystems using machine
+learning and micro- and mesocosm data" (Gherardi et al.), intended for
+predictive modelling and ecological risk assessment applications.
 
 The package includes:
 

@@ -1,6 +1,8 @@
 #' Cases
 #'
-#' @description Case-level records extracted from the extended PERPEST database.
+#' @description Case-level records of micro- and mesocosm experiments, compiled
+#'   for the publication "Predicting pesticide effects on freshwater ecosystems
+#'   using machine learning and micro- and mesocosm data" (Gherardi et al.).
 #'
 #' @format ## `cosmix_cases`
 #' A data frame with one row per case-endpoint combination with a reported
@@ -55,7 +57,7 @@
 #' The dataset treats them as separate observations.
 #'
 #' The source data classifies the effect demonstrated in each case on an ordinal
-#' scale from 1 to 5 (the "effects classification" of the PERPEST database):
+#' scale from 1 to 5:
 #'
 #' \enumerate{
 #'   \item No effects demonstrated.
@@ -75,5 +77,7 @@
 #' \code{2} to \code{1}, and values \code{-5}, \code{-4}, \code{-3}, \code{3},
 #' \code{4}, and \code{5} to \code{2}.
 #'
-#' @source PERPEST database, June 2026 version.
+#' @source Dataset compiled for the publication "Predicting pesticide effects
+#'   on freshwater ecosystems using machine learning and micro- and mesocosm
+#'   data" (Gherardi et al.).
 "cosmix_cases"
